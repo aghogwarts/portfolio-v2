@@ -1,0 +1,47 @@
+---
+interface Props {
+  petals: number;
+  index?: number;
+}
+const { petals, index = 0 } = Astro.props;
+---
+
+<!-- Original simplified geometric emblems, not reproductions of sacred diagrams. -->
+<svg
+  viewBox="-40 -40 80 80"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.2"
+  aria-hidden="true"
+>
+  {
+    Array.from({ length: petals }, (_, i) => (
+      <ellipse
+        cx="0"
+        cy="-24"
+        rx={petals === 2 ? 15 : 8}
+        ry="12"
+        transform={`rotate(${(i * 360) / petals})`}
+      />
+    ))
+  }
+  <circle r="19"></circle>
+  {
+    index === 0 ? (
+      <rect x="-10" y="-10" width="20" height="20" />
+    ) : index === 5 ? (
+      <>
+        <>
+          <path d="M-14 0Q0-15 14 0Q0 15-14 0Z" />
+          <circle r="4" />
+        </>
+      </>
+    ) : (
+      <polygon
+        points={index === 2 ? '0,-12 12,9 -12,9' : '0,12 12,-9 -12,-9'}
+      />
+    )
+  }
+  {index === 3 && <polygon points="0,-12 12,9 -12,9" />}
+  <circle r="2" fill="currentColor" stroke="none"></circle>
+</svg>

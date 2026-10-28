@@ -1,0 +1,65 @@
+---
+import { chakras } from '../../data/chakras';
+import ChakraSymbol from './ChakraSymbol.astro';
+---
+
+<div class="chakra-stage" id="chakra-stage" transition:persist="chakra-stage">
+  <div class="orbit-guide" aria-hidden="true"></div>
+  <div class="sculpture" aria-hidden="true">
+    <svg
+      class="figure-fallback"
+      viewBox="0 0 300 400"
+      fill="none"
+      stroke="#777772"
+      stroke-width="2"
+    >
+      <ellipse cx="150" cy="85" rx="27" ry="35"></ellipse><path
+        d="M140 119C100 135 113 202 85 238M160 119C200 135 187 202 215 238M120 155Q106 211 128 250M180 155Q194 211 172 250M128 250C58 219 26 288 78 302L220 315C280 308 249 246 205 252L80 315M172 250L220 315"
+      ></path>
+    </svg>
+    <canvas id="meditation-canvas"></canvas>
+  </div>
+  <button
+    class="figure-toggle"
+    aria-expanded="false"
+    aria-controls="chakra-links"
+    aria-label="Explore the seven sections"></button>
+  <nav id="chakra-links" aria-label="Seven paths through the portfolio">
+    {
+      chakras.map((chakra, i) => (
+        <a
+          class="chakra-link"
+          href={`/concept/${chakra.slug}/`}
+          style={`--chakra:${chakra.color};--x:${chakra.x}%;--y:${chakra.y}%;--rest:${chakra.rest}%`}
+          data-section={chakra.slug}
+        >
+          <span class="chakra-emblem">
+            <ChakraSymbol petals={chakra.petals} index={i} />
+          </span>
+          <span class="chakra-label">
+            <>
+              <span>{chakra.title}</span>
+              <small>{chakra.name}</small>
+            </>
+          </span>
+        </a>
+      ))
+    }
+  </nav>
+  <button
+    class="context-trigger"
+    type="button"
+    aria-label="Why seven paths?"
+    aria-haspopup="dialog"
+    aria-controls="chakra-context"
+    hidden
+    ><span aria-hidden="true">i</span><span
+      class="context-hint"
+      aria-hidden="true">Why seven paths?</span
+    ></button
+  >
+  <span class="stage-caption" aria-hidden="true">SEVEN PATHS. ONE PERSON.</span>
+</div>
+<script>
+  import '../../scripts/chakra-navigation';
+</script>

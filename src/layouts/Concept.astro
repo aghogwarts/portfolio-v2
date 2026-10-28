@@ -1,0 +1,45 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import ChakraNavigation from '../components/concept/ChakraNavigation.astro';
+import ContextDialog from '../components/concept/ContextDialog.astro';
+import '../styles/concept.css';
+interface Props {
+  section?: string;
+  title?: string;
+}
+const { section = '', title = 'Ansh Goyal' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>{title} — Navigation study</title>
+    <ClientRouter />
+  </head>
+  <body class="concept" data-section={section}>
+    <a class="concept-skip" href="#concept-content">Skip to content</a>
+    <header class="concept-header">
+      {
+        !section && (
+          <a href="/concept/" class="ag-home" aria-label="AG — prototype home">
+            AG<span>·</span>
+          </a>
+        )
+      }
+      <span class="study-label">A PERSONAL UNIVERSE</span>
+      <a href="/" data-astro-reload class="exit-study">Existing portfolio ↗</a>
+    </header>
+    <main id="concept-content" tabindex="-1">
+      <slot />
+    </main>
+    <ChakraNavigation />
+    <ContextDialog />
+    <footer class="concept-footer">
+      <span>ANSH GOYAL</span><span>LOCAL DESIGN STUDY <i></i> CHARCOAL</span
+      ><span>ESC <span class="escape-label">TO RETURN</span></span>
+    </footer>
+  </body>
+</html>

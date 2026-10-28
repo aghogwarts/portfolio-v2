@@ -1,0 +1,91 @@
+---
+import Concept from '../../layouts/Concept.astro';
+import ChakraSymbol from '../../components/concept/ChakraSymbol.astro';
+import { chakras } from '../../data/chakras';
+
+export function getStaticPaths() {
+  // Keep the experiment out of the normal production build and deployment.
+  if (!import.meta.env.DEV && process.env.PORTFOLIO_CONCEPT !== '1') return [];
+  return [
+    { params: { section: undefined }, props: { chakra: null, index: -1 } },
+    ...chakras.map((chakra, index) => ({
+      params: { section: chakra.slug },
+      props: { chakra, index },
+    })),
+  ];
+}
+const { chakra, index } = Astro.props;
+---
+
+<Concept section={chakra?.slug} title={chakra?.title}>
+  {
+    chakra ? (
+      <article class="concept-detail" style={`--selected:${chakra.color}`}>
+        <p class="eyebrow path-heading">
+          <>
+            <a
+              href="/concept/"
+              class="path-home"
+              aria-label="AG — prototype home"
+            >
+              AG
+            </a>
+            <span aria-hidden="true">/</span>
+            <span>SEVEN PATHS</span>
+          </>
+        </p>
+        <div class="detail-title">
+          <>
+            <ChakraSymbol petals={chakra.petals} index={index} />
+            <h1>{chakra.title}</h1>
+          </>
+        </div>
+        <div class="mapping">
+          <>
+            <span>{chakra.name}</span>
+            <span>{chakra.meaning}</span>
+          </>
+        </div>
+        <p class="detail-intro">{chakra.text}</p>
+        <div class="sample-content">
+          <span class="eyebrow">A SPACE TAKING SHAPE</span>
+          <h2>
+            {chakra.slug === 'projects'
+              ? 'From a spark to something real.'
+              : 'The next chapter starts here.'}
+          </h2>
+          <p>
+            This page is a navigation sketch. Its content and layout come next,
+            once the way around feels right.
+          </p>
+          {chakra.slug === 'contact' && (
+            <a href="mailto:namaste@anshgoyal.dev">namaste@anshgoyal.dev ↗</a>
+          )}
+        </div>
+        <p class="mapping-note">
+          The chakra connection is a personal design metaphor. The symbols are
+          simplified for this study.
+        </p>
+      </article>
+    ) : (
+      <section class="concept-intro">
+        <p class="eyebrow">A LITTLE CURIOUS. ALWAYS BECOMING.</p>
+        <h1>
+          Many sides.
+          <br />
+          One <em>self.</em>
+        </h1>
+        <p class="intro-copy">
+          I’m Ansh. I build things, follow my curiosity,
+          <br class="desktop-break" /> and make room for everything in between.
+        </p>
+        <button class="explore-trigger" data-explore>
+          Explore my world <span>↗</span>
+        </button>
+        <p class="interaction-hint">
+          Hover over the figure, or tap to explore.
+        </p>
+      </section>
+    )
+  }
+</Concept>
