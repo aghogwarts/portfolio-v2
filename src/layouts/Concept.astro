@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import ChakraNavigation from '../components/concept/ChakraNavigation.astro';
 import ContextDialog from '../components/concept/ContextDialog.astro';
+import WireframeBackground from '../components/concept/WireframeBackground.astro';
 import '../styles/concept.css';
 interface Props {
   section?: string;
@@ -26,6 +27,7 @@ const { section = '', title = 'Ansh Goyal' } = Astro.props;
     <ClientRouter />
   </head>
   <body class="concept" data-section={section}>
+    <WireframeBackground />
     <a class="concept-skip" href="#concept-content">Skip to content</a>
     <header class="concept-header">
       {

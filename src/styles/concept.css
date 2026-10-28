@@ -12,7 +12,8 @@
   pointer-events: none;
 }
 .chakra-stage,
-.context-dialog {
+.context-dialog,
+.wireframe-background {
   view-transition-name: none !important;
 }
 * {
@@ -20,7 +21,7 @@
 }
 body.concept {
   margin: 0;
-  background: #121312;
+  background: #101110;
   color: #e6e4dc;
   font-family: var(--font-body);
   font-weight: 400;
@@ -32,6 +33,16 @@ body.concept {
   inset: 0;
   pointer-events: none;
   background: radial-gradient(ellipse at 75% 45%, #24272266, transparent 54%);
+}
+.wireframe-background {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #98a18f;
+  opacity: 0.3;
+  pointer-events: none;
 }
 .concept a {
   color: inherit;
@@ -326,7 +337,7 @@ body.concept {
 .chakra-stage[data-enhanced]:not(.is-open) .chakra-link,
 .chakra-stage[data-enhanced]:not(.is-open) .chakra-emblem,
 .chakra-stage[data-enhanced]:not(.is-open) .context-trigger {
-  transition-duration: 0.15s;
+  transition-duration: 0.1s;
 }
 .chakra-stage[data-enhanced]:not(.is-open) .chakra-emblem {
   width: 14px;
@@ -356,12 +367,6 @@ body.concept {
 }
 .concept[data-section]:not([data-section='']) .chakra-stage.is-open {
   transform: scale(0.9);
-  background: radial-gradient(
-    ellipse,
-    #121312fa 45%,
-    #121312e6 63%,
-    transparent 72%
-  );
 }
 .concept[data-section]:not([data-section='']) .stage-caption {
   display: none;
@@ -470,6 +475,12 @@ body.concept {
   top: 10px;
 }
 @media (max-width: 760px) {
+  .wireframe-background {
+    top: auto;
+    bottom: 0;
+    height: 60%;
+    opacity: 0.25;
+  }
   .concept-header {
     padding: 24px 6vw;
   }

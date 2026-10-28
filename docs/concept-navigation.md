@@ -25,8 +25,9 @@ the build exclusion is what keeps its routes out of a normal deployment.
 ## Interaction
 
 - Hover over the figure for 100 ms to reveal the seven destinations over 300 ms. The figure,
-  orbit, and labels share a region. Leaving that region starts a 100 ms closing
-  delay, followed by a 150 ms collapse; returning cancels the pending close.
+  orbit, and labels share a region. Leaving that region starts a 100 ms collapse
+  immediately, with no closing delay. Moving between the figure and links stays
+  inside the shared region.
   The symbols settle into fixed clickable positions.
 - Clicking the figure pins the disclosure open. Click it again or outside to close.
   The Explore button is another way to open it.
@@ -48,7 +49,7 @@ The figure now follows mouse movement even with the menu expanded: at most fourt
 degrees of yaw and five degrees of tilt. It settles toward neutral over
 destination labels, the information button, keyboard choices, or on leaving the
 region. Motion easing accounts for elapsed time. The figure expands from its
-corner over 350 ms and collapses over 150 ms. These changes shorten intentional delays; they do not establish
+corner over 350 ms and collapses over 100 ms. These changes shorten intentional delays; they do not establish
 that every possible rendering slowdown has been eliminated.
 
 The router now resets the disclosure at `astro:after-swap`, before new-page
@@ -90,6 +91,21 @@ These are changeable portfolio metaphors, not claims about universal religious
 meanings. The crown symbol uses a reduced petal count for legibility.
 
 ## Assets and implementation
+
+The approved wireframe background is an original, static SVG surface, generated
+at build time in `src/components/concept/WireframeBackground.astro`. It sweeps
+across the lower viewport with a crest behind the figure. Soft masks fade it
+around the copy and toward the edges; the narrow layout keeps it in the lower
+60% of the viewport with slightly lower opacity. It sits behind content, ignores
+pointer events, and persists between concept routes. No animation loop, new
+WebGL context, external image, or runtime JavaScript is needed for this background.
+Shape and visibility remain open for later refinement.
+
+The charcoal base is `#101110`, a small darkening from `#121312`. Expanded
+navigation has a transparent backdrop on both home and inner pages: the former
+inner-page radial fill was removed so the mesh remains continuous behind it.
+Mesh opacity stays at 30% on desktop and 25% in the narrow layout. The information
+dialog retains its dimmed backdrop, and the existing ambient glow is unchanged.
 
 The figure is an original procedural Three.js mannequin made from geometry in
 `src/scripts/meditation-figure.ts`. It is a replaceable study asset, not a downloaded

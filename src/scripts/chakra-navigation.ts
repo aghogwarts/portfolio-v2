@@ -46,10 +46,9 @@ function initialise() {
     if (restoreFocus && stage!.contains(document.activeElement)) toggle.focus();
     setOpen(false);
   }
-  function scheduleClose() {
+  function closeIfUnpinned() {
     clearTimeout(timer);
-    if (!pinned && !stage!.contains(document.activeElement))
-      timer = setTimeout(() => close(), 100);
+    if (!pinned && !stage!.contains(document.activeElement)) close();
   }
   function resetRoute() {
     if (dialog.open) dialog.close();
@@ -88,7 +87,7 @@ function initialise() {
     },
     { signal },
   );
-  stage.addEventListener('pointerleave', scheduleClose, { signal });
+  stage.addEventListener('pointerleave', closeIfUnpinned, { signal });
   toggle.addEventListener(
     'click',
     () => {
@@ -114,7 +113,7 @@ function initialise() {
     { signal },
   );
   stage.addEventListener('focusin', () => clearTimeout(timer), { signal });
-  stage.addEventListener('focusout', () => queueMicrotask(scheduleClose), {
+  stage.addEventListener('focusout', () => queueMicrotask(closeIfUnpinned), {
     signal,
   });
   stage.addEventListener('route-reset', resetRoute, { signal });
