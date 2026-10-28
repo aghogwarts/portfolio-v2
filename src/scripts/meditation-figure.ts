@@ -160,8 +160,8 @@ export function mountFigure(stage: HTMLElement): () => void {
   fill.position.set(1, 1, 4);
   scene.add(fill);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const maxYaw = THREE.MathUtils.degToRad(14);
-  const maxTilt = THREE.MathUtils.degToRad(5);
+  const maxYaw = THREE.MathUtils.degToRad(20);
+  const maxTilt = THREE.MathUtils.degToRad(8);
   let frame = 0,
     target = 0,
     angle = 0,
