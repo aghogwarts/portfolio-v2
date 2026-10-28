@@ -1,6 +1,7 @@
 import * as THREE from 'three';
+import { createMeditationSculpture } from './meditation-sculpture';
 
-/** Original procedural mannequin: a replaceable study asset, not a scanned human. */
+/** Event-driven renderer for the original meditating automaton study. */
 export function mountFigure(stage: HTMLElement): () => void {
   const canvas = stage.querySelector<HTMLCanvasElement>('canvas')!;
   let renderer: THREE.WebGLRenderer;
@@ -23,140 +24,16 @@ export function mountFigure(stage: HTMLElement): () => void {
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 40);
   camera.position.set(0, 1.65, 6.3);
   camera.lookAt(0, 1.12, 0);
-  const figure = new THREE.Group();
+  const figure = createMeditationSculpture();
   scene.add(figure);
-  const material = new THREE.MeshStandardMaterial({
-    color: '#4d4e4d',
-    roughness: 0.85,
-    metalness: 0.16,
-  });
-  const sphere = new THREE.SphereGeometry(1, 40, 28);
-  function ellipsoid(
-    x: number,
-    y: number,
-    z: number,
-    sx: number,
-    sy: number,
-    sz: number,
-  ) {
-    const mesh = new THREE.Mesh(sphere, material);
-    mesh.position.set(x, y, z);
-    mesh.scale.set(sx, sy, sz);
-    figure.add(mesh);
-    return mesh;
-  }
-  function limb(points: number[][], radii: number[]) {
-    const curve = new THREE.CatmullRomCurve3(
-      points.map(([x, y, z]) => new THREE.Vector3(x, y, z)),
-    );
-    const segments = 40,
-      sides = 20;
-    const frames = curve.computeFrenetFrames(segments, false);
-    const vertices: number[] = [],
-      indices: number[] = [];
-    for (let i = 0; i <= segments; i++) {
-      const t = i / segments,
-        point = curve.getPointAt(t);
-      const part = t * (radii.length - 1),
-        a = Math.min(Math.floor(part), radii.length - 2);
-      const radius = THREE.MathUtils.lerp(radii[a], radii[a + 1], part - a);
-      for (let j = 0; j <= sides; j++) {
-        const angle = (j / sides) * Math.PI * 2;
-        const offset = frames.normals[i]
-          .clone()
-          .multiplyScalar(Math.cos(angle) * radius)
-          .addScaledVector(frames.binormals[i], Math.sin(angle) * radius);
-        vertices.push(
-          point.x + offset.x,
-          point.y + offset.y,
-          point.z + offset.z,
-        );
-        if (i < segments && j < sides) {
-          const n = i * (sides + 1) + j;
-          indices.push(
-            n,
-            n + 1,
-            n + sides + 1,
-            n + 1,
-            n + sides + 2,
-            n + sides + 1,
-          );
-        }
-      }
-    }
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute(
-      'position',
-      new THREE.Float32BufferAttribute(vertices, 3),
-    );
-    geometry.setIndex(indices);
-    geometry.computeVertexNormals();
-    figure.add(new THREE.Mesh(geometry, material));
-  }
-  // A continuous turned torso, gently flattened front-to-back.
-  const profile = [
-    [0.03, 0.36],
-    [0.3, 0.4],
-    [0.38, 0.58],
-    [0.29, 0.83],
-    [0.31, 1.05],
-    [0.43, 1.35],
-    [0.46, 1.49],
-    [0.34, 1.6],
-    [0.14, 1.7],
-    [0.11, 1.85],
-  ];
-  const torso = new THREE.Mesh(
-    new THREE.LatheGeometry(
-      profile.map(([r, y]) => new THREE.Vector2(r, y)),
-      64,
-    ),
-    material,
-  );
-  torso.scale.z = 0.68;
-  figure.add(torso);
-  ellipsoid(0, 1.83, 0, 0.12, 0.21, 0.12);
-  ellipsoid(0, 2.13, 0.005, 0.23, 0.31, 0.225);
-  ellipsoid(0, 0.46, -0.01, 0.43, 0.28, 0.28);
-  for (const side of [-1, 1]) {
-    ellipsoid(side * 0.42, 1.47, 0, 0.18, 0.2, 0.18);
-    limb(
-      [
-        [side * 0.43, 1.48, 0],
-        [side * 0.56, 1.16, 0.015],
-        [side * 0.66, 0.91, 0.09],
-        [side * 0.85, 0.65, 0.24],
-      ],
-      [0.16, 0.145, 0.105, 0.075],
-    );
-    ellipsoid(side * 0.88, 0.62, 0.27, 0.125, 0.065, 0.15);
-    // Crossed shins sit in front of the hips; hands rest near the knees.
-    limb(
-      [
-        [side * 0.27, 0.45, 0],
-        [side * 0.63, 0.37, 0.05],
-        [side * 0.89, 0.24, 0.24],
-        [side * 0.52, 0.14, 0.49],
-        [-side * 0.34, 0.15, 0.57],
-      ],
-      [0.21, 0.23, 0.21, 0.13, 0.085],
-    );
-    ellipsoid(-side * 0.34, 0.15, 0.59, 0.19, 0.085, 0.12);
-  }
-  const base = new THREE.Mesh(
-    new THREE.CylinderGeometry(1.03, 1.08, 0.06, 80),
-    new THREE.MeshStandardMaterial({ color: '#242820', roughness: 1 }),
-  );
-  base.position.y = -0.025;
-  figure.add(base);
-  scene.add(new THREE.HemisphereLight('#e0e1df', '#151515', 2.1));
+  scene.add(new THREE.HemisphereLight('#e0e1df', '#151515', 1.5));
   const key = new THREE.DirectionalLight('#ececea', 3.3);
   key.position.set(-3, 4, 4);
   scene.add(key);
-  const rim = new THREE.DirectionalLight('#b6c0ba', 4.2);
+  const rim = new THREE.DirectionalLight('#c0c2be', 2.5);
   rim.position.set(3, 3, -2);
   scene.add(rim);
-  const fill = new THREE.DirectionalLight('#626c66', 0.8);
+  const fill = new THREE.DirectionalLight('#696b67', 0.5);
   fill.position.set(1, 1, 4);
   scene.add(fill);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -282,7 +159,14 @@ export function mountFigure(stage: HTMLElement): () => void {
       }
     });
     geometries.forEach((geometry) => geometry.dispose());
-    materials.forEach((value) => value.dispose());
+    const textures = new Set<THREE.Texture>();
+    materials.forEach((value) => {
+      Object.values(value).forEach((property) => {
+        if (property instanceof THREE.Texture) textures.add(property);
+      });
+      value.dispose();
+    });
+    textures.forEach((texture) => texture.dispose());
     renderer.dispose();
   };
 }

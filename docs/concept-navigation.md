@@ -107,11 +107,60 @@ inner-page radial fill was removed so the mesh remains continuous behind it.
 Mesh opacity stays at 30% on desktop and 25% in the narrow layout. The information
 dialog retains its dimmed backdrop, and the existing ambient glow is unchanged.
 
-The figure is an original procedural Three.js mannequin made from geometry in
-`src/scripts/meditation-figure.ts`. It is a replaceable study asset, not a downloaded
-scan, finished sculpture, or AI-generated picture presented as a mesh. Asset
-research found unsuitable deity/monk models, large meshes, restrictive licenses,
-or downloads requiring an account; none were incorporated.
+The figure is an original meditating automaton, generated locally by
+`src/scripts/meditation-sculpture.ts` and rendered by
+`src/scripts/meditation-figure.ts`. The anatomy and cloth refinement has a gently
+bowed faceless head with a defined jaw/nape, a connected neck, continuous shoulder
+and upper-arm contours, tapered forearms, and smooth overlapping palm forms.
+Hands and feet have no individual digits or knuckle details. The one-shoulder
+robe has a wrist-length sleeve, a diagonal neckline, and a continuous lower
+drape over the seated legs. The cloth is a closed volume with restrained,
+uneven creases, rather than separate torso/lap sheets. Fold relief is generated
+geometry; this is not an animated cloth simulation.
+
+Charcoal fabric and mechanical-shell materials have different roughness and
+reflectivity, with quieter metal highlights. This remains a stylised procedural
+sculpture: intricate cloth wrinkles and fully sculpted anatomy remain possible
+refinements after visual review.
+
+Palms and feet each use a single smooth form, keeping their definition minimal.
+Two 128 x 128 material maps are generated deterministically in memory for subtle
+fabric weave and shell grain. Custom surfaces include UVs; texture disposal is
+included in the renderer cleanup. Lighting uses less ambient fill so folds retain
+depth without changing the page background.
+
+The upper body comes from `src/scripts/meditation-anatomy.ts`: blended volume
+fields form one continuous torso/neck/arm surface instead of capped parts meeting
+at joints. After review, the separate pectoral and muscle bulges were removed:
+the chest is broad and shallow, and each arm follows one curved field with a
+smoothly varying radius. A separable field-smoothing pass removes small surface
+ripples before mesh extraction. The neck enters the separate head shell and the
+arms reach inside the palms. The sampled body is generated once at mount.
+
+The robe comes from `src/scripts/meditation-garment.ts`. Blended torso, sleeve,
+hip and leg fields are extracted as one closed garment. Its neckline and cuff
+are closed cuts through that volume. The earlier sleeve cap, tube edging,
+repeated torso ribs, separate lap sheet and exposed knee edges were removed.
+The cloth now falls continuously from the lap onto the crossed legs.
+
+The garment was reviewed at full model scale from front and both side angles,
+using a temporary local viewer removed before building. A position-welded edge
+inspection found zero boundary edges and zero non-manifold edges in the robe.
+This verifies closed construction; it does not establish photorealism.
+
+The study draws 84,948 triangles. Its source pieces are baked into four meshes
+with four geometry objects, grouped by material, so small details do not each
+require a draw call. Whole-figure movement and the head's local pose are preserved.
+It adds no downloaded model, texture file, dependency, or asset request.
+The existing event-driven rendering, reduced-motion handling, context recovery,
+and disposal remain in the renderer. Navigation timing and movement sensitivity
+were preserved during this model pass.
+
+Model research preceded the choice to build an original figure. Zen Automaton
+was a visual reference considered by Ansh, but no file from it was obtained or
+incorporated. Its original Meshy page showed CC BY 4.0 but exposed no official
+model download even after sign-in. The procedural figure is independently built
+for this portfolio; it does not claim to reproduce that sculpture.
 
 The seven SVG emblems and fallback outline are also original, simplified drawings.
 They are not reproductions of the Wikimedia symbols considered during research.
@@ -120,7 +169,7 @@ Three.js itself is MIT-licensed; its license remains in its npm package.
 
 The prototype has an isolated layout and stylesheet. Chakra labels, mapping, and
 positions live in `src/data/chakras.ts`. Source files under `src/components/concept/`,
-`src/layouts/Concept.astro`, `src/styles/concept.css`, the two new scripts, and
+`src/layouts/Concept.astro`, `src/styles/concept.css`, the concept scripts, and
 `src/pages/concept/[...section].astro` implement the experiment.
 
 References: [Astro transitions](https://docs.astro.build/en/guides/view-transitions/),
