@@ -49,7 +49,7 @@ function initialise() {
   function scheduleClose() {
     clearTimeout(timer);
     if (!pinned && !stage!.contains(document.activeElement))
-      timer = setTimeout(() => close(), 450);
+      timer = setTimeout(() => close(), 100);
   }
   function resetRoute() {
     if (dialog.open) dialog.close();

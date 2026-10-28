@@ -1,6 +1,10 @@
 /* Isolated design study: none of these rules are imported by the existing site. */
 :root {
   color-scheme: dark;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-condensed: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
   /* Native snapshots suspend hit-testing; use live CSS motion for this study. */
   view-transition-name: none !important;
 }
@@ -18,7 +22,7 @@ body.concept {
   margin: 0;
   background: #121312;
   color: #e6e4dc;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
@@ -51,7 +55,7 @@ body.concept {
   padding: 30px 5vw;
 }
 .ag-home {
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-weight: bold;
   font-size: 30px;
   letter-spacing: -3px;
@@ -64,7 +68,7 @@ body.concept {
 .eyebrow,
 .concept-footer,
 .stage-caption {
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-mono);
   letter-spacing: 0.16em;
   font-size: 10px;
 }
@@ -106,7 +110,7 @@ body.concept {
   line-height: 1.7;
 }
 .concept h1 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-display);
   font-size: clamp(58px, 6.7vw, 108px);
   font-weight: normal;
   line-height: 1.03;
@@ -282,9 +286,12 @@ body.concept {
   font-size: 12px;
   letter-spacing: 0.02em;
 }
+.chakra-label > span {
+  font-family: var(--font-condensed);
+}
 .chakra-label small {
   color: #a0a797;
-  font-family: Georgia, serif;
+  font-family: var(--font-body);
   font-style: italic;
   font-size: 11px;
 }
@@ -312,6 +319,14 @@ body.concept {
   top: var(--rest);
   left: 50%;
   pointer-events: none;
+}
+/* Closing uses a shorter duration; opening retains its existing timing. */
+.chakra-stage[data-enhanced]:not(.is-open),
+.chakra-stage[data-enhanced]:not(.is-open) .orbit-guide,
+.chakra-stage[data-enhanced]:not(.is-open) .chakra-link,
+.chakra-stage[data-enhanced]:not(.is-open) .chakra-emblem,
+.chakra-stage[data-enhanced]:not(.is-open) .context-trigger {
+  transition-duration: 0.15s;
 }
 .chakra-stage[data-enhanced]:not(.is-open) .chakra-emblem {
   width: 14px;
@@ -364,7 +379,7 @@ body.concept {
   margin: 48px 0 28px;
 }
 .path-home {
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 24px;
   font-weight: bold;
   letter-spacing: -2px;
@@ -398,7 +413,7 @@ body.concept {
 }
 .mapping span:first-child {
   color: var(--selected);
-  font-family: Georgia, serif;
+  font-family: var(--font-condensed);
   font-style: italic;
   font-size: 16px;
 }
@@ -421,7 +436,7 @@ body.concept {
   max-width: 620px;
 }
 .sample-content h2 {
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-weight: normal;
   font-size: 28px;
   letter-spacing: -0.03em;
@@ -564,9 +579,7 @@ body.concept {
   border-radius: 50%;
   background: #171a15;
   color: #c4c9b9 !important;
-  font:
-    italic 25px Georgia,
-    serif !important;
+  font: italic 25px var(--font-display) !important;
   transition:
     opacity 0.2s,
     background 0.2s;
@@ -587,9 +600,7 @@ body.concept {
   padding: 6px 9px;
   border-radius: 3px;
   background: #171a15;
-  font:
-    11px Arial,
-    sans-serif;
+  font: 11px var(--font-body);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -647,9 +658,7 @@ body.context-open {
   background: #2a3024;
 }
 .context-dialog h2 {
-  font:
-    normal 46px/1.07 Georgia,
-    serif;
+  font: normal 46px/1.07 var(--font-display);
   letter-spacing: -0.04em;
   margin: 23px 0;
 }
@@ -657,6 +666,7 @@ body.context-open {
   color: #c6c5aa;
 }
 .context-dialog h3 {
+  font-family: var(--font-condensed);
   font-size: 12px;
   font-weight: normal;
   color: #d5d9c9;

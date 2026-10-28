@@ -25,8 +25,9 @@ the build exclusion is what keeps its routes out of a normal deployment.
 ## Interaction
 
 - Hover over the figure for 100 ms to reveal the seven destinations over 300 ms. The figure,
-  orbit, and labels share a region. Leaving that region starts a 450 ms closing
-  delay; returning cancels it. The symbols settle into fixed clickable positions.
+  orbit, and labels share a region. Leaving that region starts a 100 ms closing
+  delay, followed by a 150 ms collapse; returning cancels the pending close.
+  The symbols settle into fixed clickable positions.
 - Clicking the figure pins the disclosure open. Click it again or outside to close.
   The Explore button is another way to open it.
 - Enter or Space activates the figure button. Arrow Down opens it and focuses
@@ -43,11 +44,11 @@ the build exclusion is what keeps its routes out of a normal deployment.
   needed rather than running a continuous idle animation. Without WebGL, an original
   SVG outline remains. Without JavaScript, all seven ordinary links remain exposed.
 
-The figure now follows mouse movement even with the menu expanded: at most eight
-degrees of yaw and roughly three degrees of tilt. It settles toward neutral over
+The figure now follows mouse movement even with the menu expanded: at most fourteen
+degrees of yaw and five degrees of tilt. It settles toward neutral over
 destination labels, the information button, keyboard choices, or on leaving the
-region. Motion easing accounts for elapsed time, and the page/corner transition
-takes 350 ms. These changes shorten intentional delays; they do not establish
+region. Motion easing accounts for elapsed time. The figure expands from its
+corner over 350 ms and collapses over 150 ms. These changes shorten intentional delays; they do not establish
 that every possible rendering slowdown has been eliminated.
 
 The router now resets the disclosure at `astro:after-swap`, before new-page
@@ -64,6 +65,14 @@ interpretation, credits, and source links. Native modal behaviour contains focus
 Close, outside click, or Escape dismiss it and restore focus to the information
 button. Closing this dialog consumes Escape before home-navigation handling.
 Reduced motion and the production route guard remain in place.
+
+The concept uses the existing site's font families: Playfair Display for display
+headings and initials, Barlow for body text, Barlow Condensed for supporting
+headings/navigation titles, and JetBrains Mono for small labels. Its Google Fonts
+stylesheet includes regular/italic Playfair faces to retain the prototype's
+existing normal and italic styles. Font sizes, weights, spacing, and layout were
+left as they were for this family-only refinement; different font metrics may
+still change line wrapping. Smooth motion easing and neutral settling are retained.
 
 ## Current map
 
