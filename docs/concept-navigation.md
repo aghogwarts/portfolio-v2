@@ -30,7 +30,7 @@ the build exclusion is what keeps its routes out of a normal deployment.
   inside the shared region.
   The symbols settle into fixed clickable positions.
 - Clicking the figure pins the disclosure open. Click it again or outside to close.
-  The Explore button is another way to open it.
+  The hero keeps a short hover/tap instruction without a separate Explore button.
 - Enter or Space activates the figure button. Arrow Down opens it and focuses
   the first destination; Tab moves through the links.
 - Each destination has a real sample route, a matching symbol, and an explanation
@@ -174,6 +174,32 @@ positions live in `src/data/chakras.ts`. Source files under `src/components/conc
 
 References: [Astro transitions](https://docs.astro.build/en/guides/view-transitions/),
 [Three.js documentation](https://threejs.org/docs/).
+
+## About Me content (Portrait-led)
+
+The About Me route now implements the selected Portrait-led layout at
+`/concept/about/`. Its content lives in `src/content/about.md`; the layout is in
+`src/components/concept/AboutPage.astro`. Only About Me uses this component.
+
+- Edit `opening` and the `intro` paragraph list for the introduction.
+- Set `photo.src` to an image path such as `/images/about.jpg`, with the file in
+  `public/images/`. Supply descriptive `photo.alt`; `photo.caption` is optional.
+  An empty image path shows a placeholder. Set `showPhoto: false` to omit the
+  whole portrait column.
+- Edit `interestsHeading` and add/remove `interests` entries. `interests: []`
+  hides this section.
+- Write personal background in the ordinary Markdown below the frontmatter.
+  Its headings, paragraphs, links, lists and images are editable content.
+
+The desktop layout places introduction and optional portrait side by side, with
+interests and personal background below. On narrow screens they stack. Existing
+fonts, chakra emblem, AG/Escape return and persistent corner navigation remain.
+All initial personal text is explicitly marked as placeholder content for Ansh
+to replace. The concept production guard is unchanged.
+
+The concept-enabled build passed with the new Markdown import and About Me
+route. Browser visual verification was unavailable under the current restricted
+local networking; inspect the layout with a locally started dev server.
 
 ## Validation and remaining design work
 

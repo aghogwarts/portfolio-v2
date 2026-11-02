@@ -137,18 +137,6 @@ body.concept {
   font-size: 15px;
   line-height: 1.9;
 }
-.explore-trigger {
-  margin-top: 30px;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid #66695c;
-  padding: 0 0 13px;
-  font-size: 13px !important;
-}
-.explore-trigger span {
-  margin-left: 42px;
-  color: #bfb99f;
-}
 .interaction-hint {
   color: #898f80;
   font-size: 11px;
@@ -501,9 +489,6 @@ body.concept {
   }
   .desktop-break {
     display: none;
-  }
-  .explore-trigger {
-    margin-top: 15px;
   }
   .interaction-hint {
     margin-top: 13px;

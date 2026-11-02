@@ -1,6 +1,7 @@
 ---
 import Concept from '../../layouts/Concept.astro';
 import ChakraSymbol from '../../components/concept/ChakraSymbol.astro';
+import AboutPage from '../../components/concept/AboutPage.astro';
 import { chakras } from '../../data/chakras';
 
 export function getStaticPaths() {
@@ -19,7 +20,9 @@ const { chakra, index } = Astro.props;
 
 <Concept section={chakra?.slug} title={chakra?.title}>
   {
-    chakra ? (
+    chakra?.slug === 'about' ? (
+      <AboutPage chakra={chakra} index={index} />
+    ) : chakra ? (
       <article class="concept-detail" style={`--selected:${chakra.color}`}>
         <p class="eyebrow path-heading">
           <>
@@ -79,9 +82,6 @@ const { chakra, index } = Astro.props;
           I’m Ansh. I build things, follow my curiosity,
           <br class="desktop-break" /> and make room for everything in between.
         </p>
-        <button class="explore-trigger" data-explore>
-          Explore my world <span>↗</span>
-        </button>
         <p class="interaction-hint">
           Hover over the figure, or tap to explore.
         </p>

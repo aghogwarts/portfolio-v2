@@ -1,0 +1,248 @@
+---
+import ChakraSymbol from './ChakraSymbol.astro';
+import type { chakras } from '../../data/chakras';
+import { Content as AboutStory, frontmatter } from '../../content/about.md';
+
+interface Props {
+  chakra: (typeof chakras)[number];
+  index: number;
+}
+interface AboutCopy {
+  opening?: string;
+  intro?: string[];
+  showPhoto?: boolean;
+  photo?: { src?: string; alt?: string; caption?: string };
+  interestsHeading?: string;
+  interests?: { title: string; description?: string }[];
+}
+const { chakra, index } = Astro.props;
+const copy = frontmatter as AboutCopy;
+const photo = copy.photo ?? {};
+const showPhoto = copy.showPhoto !== false;
+const interests = (copy.interests ?? []).filter(
+  (interest) => interest.title?.trim() || interest.description?.trim(),
+);
+---
+
+<article class="concept-detail about-page" style={'--selected:' + chakra.color}>
+  <p class="eyebrow path-heading">
+    <a href="/concept/" class="path-home" aria-label="AG — prototype home">AG</a
+    >
+    <span aria-hidden="true">/</span><span>SEVEN PATHS</span>
+  </p>
+  <div class:list={['about-hero', { 'without-portrait': !showPhoto }]}>
+    <div class="about-introduction">
+      <div class="detail-title">
+        <ChakraSymbol petals={chakra.petals} index={index} />
+        <h1>{chakra.title}</h1>
+      </div>
+      <div class="mapping">
+        <span>{chakra.name}</span><span>{chakra.meaning}</span>
+      </div>
+      {copy.opening?.trim() && <p class="about-opening">{copy.opening}</p>}
+      {
+        (copy.intro ?? [])
+          .filter((paragraph) => paragraph.trim())
+          .map((paragraph) => <p class="about-copy">{paragraph}</p>)
+      }
+    </div>
+    {
+      showPhoto && (
+        <figure class="about-portrait">
+          {photo.src?.trim() ? (
+            <img
+              src={photo.src}
+              alt={photo.alt ?? ''}
+              width="480"
+              height="600"
+              decoding="async"
+            />
+          ) : (
+            <div
+              class="portrait-placeholder"
+              role="img"
+              aria-label="Portrait placeholder"
+            >
+              <span>Your photo</span>
+            </div>
+          )}
+          {photo.caption?.trim() && <figcaption>{photo.caption}</figcaption>}
+        </figure>
+      )
+    }
+  </div>
+  {
+    interests.length > 0 && (
+      <section class="about-section" aria-labelledby="about-interests">
+        <h2 id="about-interests">
+          {copy.interestsHeading ?? 'Things I make time for'}
+        </h2>
+        <div class="about-interests">
+          {interests.map((interest) => (
+            <div class="about-interest">
+              <h3>{interest.title}</h3>
+              {interest.description && <p>{interest.description}</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+  <section class="about-section about-story" aria-label="Personal background">
+    <AboutStory />
+  </section>
+</article>
+
+<style>
+  .about-page {
+    max-width: 1200px;
+  }
+  .about-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(190px, 0.9fr);
+    gap: clamp(28px, 5vw, 60px);
+    align-items: start;
+  }
+  .about-hero.without-portrait {
+    display: block;
+    max-width: 650px;
+  }
+  .about-introduction {
+    min-width: 0;
+  }
+  .about-introduction .detail-title {
+    margin-top: 0;
+  }
+  .about-opening {
+    color: #e6e4dc;
+    font-size: 19px;
+    line-height: 1.7;
+    margin: 30px 0 20px;
+    max-width: 42ch;
+  }
+  .about-copy {
+    color: #a3ab9a;
+    font-size: 15px;
+    line-height: 1.85;
+    margin: 14px 0 0;
+    max-width: 61ch;
+  }
+  .about-portrait {
+    margin: 4px 0 0;
+    width: 100%;
+    max-width: 300px;
+    justify-self: end;
+  }
+  .about-portrait img,
+  .portrait-placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+  }
+  .about-portrait img {
+    height: auto;
+    object-fit: cover;
+  }
+  .portrait-placeholder {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    border: 1px dashed #444b40;
+    background: #1a1d19;
+    color: #899180;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .about-portrait figcaption {
+    color: #899180;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 12px;
+  }
+  .about-section {
+    margin-top: 50px;
+  }
+  .about-section h2,
+  .about-story :global(h2) {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+    margin: 0 0 24px;
+  }
+  .about-interests {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 28px;
+  }
+  .about-interest {
+    border-top: 1px solid #353a30;
+    padding-top: 16px;
+  }
+  .about-interest h3 {
+    font-family: var(--font-condensed);
+    font-size: 19px;
+    font-weight: normal;
+    line-height: 1.4;
+    margin: 0 0 10px;
+  }
+  .about-interest p {
+    color: #a3ab9a;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+  }
+  .about-story {
+    max-width: 62ch;
+  }
+  .about-story :global(p),
+  .about-story :global(li) {
+    color: #a3ab9a;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+  .about-story :global(p) {
+    margin: 0 0 16px;
+  }
+  .about-story :global(h2:not(:first-child)) {
+    margin-top: 38px;
+  }
+  .about-story :global(h3) {
+    font-family: var(--font-condensed);
+    font-size: 21px;
+    font-weight: normal;
+    margin: 28px 0 12px;
+  }
+  .about-story :global(a) {
+    color: var(--selected);
+    text-underline-offset: 3px;
+  }
+  .about-story :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 24px 0;
+  }
+  @media (max-width: 760px) {
+    .about-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+    .about-portrait {
+      width: 168px;
+      justify-self: center;
+      margin-top: 0;
+    }
+    .about-opening {
+      font-size: 18px;
+    }
+    .about-interests {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
+    .about-section {
+      margin-top: 38px;
+    }
+  }
+</style>

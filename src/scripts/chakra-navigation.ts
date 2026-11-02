@@ -174,18 +174,7 @@ function initialise() {
         void navigate('/concept/');
         return;
       }
-      if (target.closest('[data-explore]')) {
-        pinned = true;
-        setOpen(true);
-        toggle.focus();
-        if (matchMedia('(max-width: 760px)').matches)
-          stage!.scrollIntoView({
-            block: 'center',
-            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
-              ? 'instant'
-              : 'smooth',
-          });
-      } else if (!stage!.contains(target)) close();
+      if (!stage!.contains(target)) close();
     },
     { signal, capture: true },
   );
