@@ -1,0 +1,98 @@
+---
+import PathPage from './PathPage.astro';
+import type { chakras } from '../../data/chakras';
+import { Content, frontmatter } from '../../content/notebook.md';
+interface Props {
+  chakra: (typeof chakras)[number];
+  index: number;
+}
+interface NotebookCopy {
+  opening?: string;
+  entries?: {
+    kind?: 'writing' | 'link';
+    title: string;
+    date?: string;
+    topic?: string;
+    description?: string;
+    href?: string;
+    source?: string;
+    paragraphs?: string[];
+  }[];
+}
+const { chakra, index } = Astro.props;
+const copy = frontmatter as NotebookCopy;
+const entries = (copy.entries ?? []).filter((entry) => entry.title?.trim());
+---
+
+<PathPage chakra={chakra} index={index} opening={copy.opening}>
+  {
+    entries.length > 0 && (
+      <section
+        class="page-section notebook-list"
+        aria-label="Writing and saved links"
+      >
+        {entries.map((entry) =>
+          entry.kind === 'writing' ? (
+            <details class="notebook-entry">
+              <summary class="notebook-summary">
+                <span class="entry-meta">
+                  WRITING
+                  <br />
+                  {entry.date}
+                </span>
+                <span class="notebook-note-copy">
+                  <span class="notebook-title">
+                    <span class="notebook-note-title">{entry.title}</span>
+                    <span class="note-indicator" aria-hidden="true">
+                      +
+                    </span>
+                  </span>
+                  {entry.description && (
+                    <span class="notebook-description">
+                      {entry.description}
+                    </span>
+                  )}
+                  {entry.topic && <span class="entry-meta">{entry.topic}</span>}
+                </span>
+              </summary>
+              <div class="note-body">
+                {entry.paragraphs
+                  ?.filter((paragraph) => paragraph.trim())
+                  .map((paragraph) => (
+                    <p>{paragraph}</p>
+                  ))}
+                {entry.href?.trim() && (
+                  <p>
+                    <a href={entry.href}>Read in full ↗</a>
+                  </p>
+                )}
+              </div>
+            </details>
+          ) : (
+            <article class="notebook-entry notebook-summary">
+              <div class="entry-meta">
+                SAVED LINK
+                <br />
+                {entry.date}
+              </div>
+              <div>
+                <h3>
+                  {entry.href?.trim() ? (
+                    <a href={entry.href}>{entry.title} ↗</a>
+                  ) : (
+                    entry.title
+                  )}
+                </h3>
+                {entry.description && <p>{entry.description}</p>}
+                <p class="entry-meta">
+                  {[entry.source, entry.topic].filter(Boolean).join(' · ')}
+                </p>
+              </div>
+            </article>
+          ),
+        )}
+      </section>
+    )
+  }
+  <div class="page-prose"><Content /></div>
+</PathPage>

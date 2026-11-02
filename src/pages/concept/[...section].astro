@@ -1,8 +1,18 @@
 ---
 import Concept from '../../layouts/Concept.astro';
-import ChakraSymbol from '../../components/concept/ChakraSymbol.astro';
 import AboutPage from '../../components/concept/AboutPage.astro';
+import BackgroundPage from '../../components/concept/BackgroundPage.astro';
+import ArtPage from '../../components/concept/ArtPage.astro';
+import ProjectsPage from '../../components/concept/ProjectsPage.astro';
+import JourneyPage from '../../components/concept/JourneyPage.astro';
+import NotebookPage from '../../components/concept/NotebookPage.astro';
+import ContactPage from '../../components/concept/ContactPage.astro';
 import { chakras } from '../../data/chakras';
+
+interface Props {
+  chakra: (typeof chakras)[number] | null;
+  index: number;
+}
 
 export function getStaticPaths() {
   // Keep the experiment out of the normal production build and deployment.
@@ -16,60 +26,22 @@ export function getStaticPaths() {
   ];
 }
 const { chakra, index } = Astro.props;
+const pageComponents = {
+  about: AboutPage,
+  background: BackgroundPage,
+  art: ArtPage,
+  projects: ProjectsPage,
+  journey: JourneyPage,
+  notebook: NotebookPage,
+  contact: ContactPage,
+};
+const Page = chakra ? pageComponents[chakra.slug] : undefined;
 ---
 
 <Concept section={chakra?.slug} title={chakra?.title}>
   {
-    chakra?.slug === 'about' ? (
-      <AboutPage chakra={chakra} index={index} />
-    ) : chakra ? (
-      <article class="concept-detail" style={`--selected:${chakra.color}`}>
-        <p class="eyebrow path-heading">
-          <>
-            <a
-              href="/concept/"
-              class="path-home"
-              aria-label="AG — prototype home"
-            >
-              AG
-            </a>
-            <span aria-hidden="true">/</span>
-            <span>SEVEN PATHS</span>
-          </>
-        </p>
-        <div class="detail-title">
-          <>
-            <ChakraSymbol petals={chakra.petals} index={index} />
-            <h1>{chakra.title}</h1>
-          </>
-        </div>
-        <div class="mapping">
-          <>
-            <span>{chakra.name}</span>
-            <span>{chakra.meaning}</span>
-          </>
-        </div>
-        <p class="detail-intro">{chakra.text}</p>
-        <div class="sample-content">
-          <span class="eyebrow">A SPACE TAKING SHAPE</span>
-          <h2>
-            {chakra.slug === 'projects'
-              ? 'From a spark to something real.'
-              : 'The next chapter starts here.'}
-          </h2>
-          <p>
-            This page is a navigation sketch. Its content and layout come next,
-            once the way around feels right.
-          </p>
-          {chakra.slug === 'contact' && (
-            <a href="mailto:namaste@anshgoyal.dev">namaste@anshgoyal.dev ↗</a>
-          )}
-        </div>
-        <p class="mapping-note">
-          The chakra connection is a personal design metaphor. The symbols are
-          simplified for this study.
-        </p>
-      </article>
+    chakra && Page ? (
+      <Page chakra={chakra} index={index} />
     ) : (
       <section class="concept-intro">
         <p class="eyebrow">A LITTLE CURIOUS. ALWAYS BECOMING.</p>

@@ -77,15 +77,15 @@ still change line wrapping. Smooth motion easing and neutral settling are retain
 
 ## Current map
 
-| Chakra | Page | Personal connection |
-| --- | --- | --- |
-| Muladhara | Background & Skills | Foundation |
-| Svadhisthana | Art | Creativity |
-| Manipura | Projects | Turning ideas into action |
-| Anahata | Contact | Connection |
-| Vishuddha | Notebook | Expression |
-| Ajna | About Me | Perspective |
-| Sahasrara | Journey | Growth and exploration |
+| Chakra       | Page                | Personal connection       |
+| ------------ | ------------------- | ------------------------- |
+| Muladhara    | Background & Skills | Foundation                |
+| Svadhisthana | Art                 | Creativity                |
+| Manipura     | Projects            | Turning ideas into action |
+| Anahata      | Contact             | Connection                |
+| Vishuddha    | Notebook            | Expression                |
+| Ajna         | About Me            | Perspective               |
+| Sahasrara    | Journey             | Growth and exploration    |
 
 These are changeable portfolio metaphors, not claims about universal religious
 meanings. The crown symbol uses a reduced petal count for legibility.
@@ -200,6 +200,51 @@ to replace. The concept production guard is unchanged.
 The concept-enabled build passed with the new Markdown import and About Me
 route. Browser visual verification was unavailable under the current restricted
 local networking; inspect the layout with a locally started dev server.
+
+## Other page layouts and content
+
+The six remaining concept pages now have distinct layouts, approved on 2026-11-02.
+All still live under `/concept/`; the existing public portfolio and its project
+and Journey content are untouched. About Me retains its Portrait-led component.
+
+| Route                  | Editable file               | Structure                                                        |
+| ---------------------- | --------------------------- | ---------------------------------------------------------------- |
+| `/concept/background/` | `src/content/background.md` | Education/experience timeline, grouped skills, optional Markdown |
+| `/concept/art/`        | `src/content/art.md`        | Staggered gallery with captions and enlarged-image dialog        |
+| `/concept/projects/`   | `src/content/projects.md`   | Featured project, two-column collection, optional Markdown       |
+| `/concept/journey/`    | `src/content/journey.md`    | Year groups, dated entries, paragraphs and optional photos/links |
+| `/concept/notebook/`   | `src/content/notebook.md`   | Expandable writing entries and annotated saved links             |
+| `/concept/contact/`    | `src/content/contact.md`    | Visible mailto address and optional social links                 |
+
+Each file contains commented YAML frontmatter with labelled placeholder text.
+Replace bracketed values, keep indentation, and duplicate/remove list items as
+needed. Fields are plain text; the body after the closing `---` supports ordinary
+Markdown. Optional lists can be set to `[]`; `featured: null` hides the featured
+project. Entries remain in the order written, without automatic date sorting.
+
+Images go in `public/images/` and are referenced as `/images/filename.jpg`.
+Add descriptive alt text when adding an image. Empty gallery/project image paths
+show placeholders; empty optional Journey images disappear. Empty link URLs are
+omitted rather than rendered as dead buttons. Art enlargement becomes available
+when actual artwork images are supplied; Escape closes the native dialog before
+the navigation's Escape-to-home behaviour. Notebook note paragraphs are plain
+text; use the optional Markdown body for longer formatted writing, or `href` to
+link to a full post elsewhere. No separate blog-post routes or CMS were added.
+
+The shared `PathPage.astro` handles page identity and responsive styling; each
+page has its own component to render its content. Mobile layouts stack. Existing
+fonts, charcoal background, mesh, persistent model/navigation and AG/Escape home
+behaviour are preserved. Contact displays `namaste@anshgoyal.dev` exactly as the
+link text, linked to `mailto:namaste@anshgoyal.dev`. The original commented form
+is untouched. Projects and Journey are layout shells, not a content migration.
+
+Validation for this pass: one concept-enabled build generated all 10 routes.
+A focused check of the six generated pages confirmed their distinct layout
+markers, AG home links, removal of the old generic shell, no empty link/image
+destinations or forms, and the exact visible mailto address. The existing large
+Three.js chunk warning remains. Browser visual and interaction verification is
+pending local review because local networking was restricted; the Art dialog
+will also need review after actual images are added. No deployment was made.
 
 ## Validation and remaining design work
 

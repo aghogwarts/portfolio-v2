@@ -1,0 +1,113 @@
+---
+import PathPage from './PathPage.astro';
+import type { chakras } from '../../data/chakras';
+import { Content, frontmatter } from '../../content/art.md';
+interface Props {
+  chakra: (typeof chakras)[number];
+  index: number;
+}
+interface ArtCopy {
+  opening?: string;
+  works?: {
+    title: string;
+    medium?: string;
+    year?: string;
+    image?: string;
+    alt?: string;
+    caption?: string;
+  }[];
+}
+const { chakra, index } = Astro.props;
+const copy = frontmatter as ArtCopy;
+const works = (copy.works ?? []).filter((work) => work.title?.trim());
+---
+
+<PathPage chakra={chakra} index={index} opening={copy.opening}>
+  {
+    works.length > 0 && (
+      <section class="page-section art-gallery" aria-label="Creative work">
+        {works.map((work) => (
+          <figure class="art-work">
+            {work.image?.trim() ? (
+              <button
+                type="button"
+                class="art-open"
+                data-art-src={work.image}
+                data-art-alt={work.alt ?? ''}
+                data-art-caption={[work.title, work.caption]
+                  .filter(Boolean)
+                  .join(' — ')}
+                aria-label={'Enlarge ' + work.title}
+              >
+                <img
+                  class="art-image"
+                  src={work.image}
+                  alt={work.alt ?? ''}
+                  width="600"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            ) : (
+              <div class="image-placeholder">Your artwork</div>
+            )}
+            <figcaption>
+              <h3>{work.title}</h3>
+              <p class="entry-meta">
+                {[work.medium, work.year].filter(Boolean).join(' · ')}
+              </p>
+              {work.caption && <p>{work.caption}</p>}
+            </figcaption>
+          </figure>
+        ))}
+      </section>
+    )
+  }
+  <div class="page-prose"><Content /></div>
+  {
+    works.some((work) => work.image?.trim()) && (
+      <dialog class="art-viewer" aria-label="Artwork preview">
+        <button
+          type="button"
+          class="art-close"
+          data-art-close
+          aria-label="Close artwork"
+        >
+          ×
+        </button>
+        <figure>
+          <>
+            <img data-art-full alt="" />
+            <figcaption data-art-full-caption />
+          </>
+        </figure>
+      </dialog>
+    )
+  }
+</PathPage>
+<script>
+  // Delegation survives Astro navigation without repeated setup.
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const viewer = document.querySelector<HTMLDialogElement>('.art-viewer');
+    if (!viewer) return;
+    const trigger = event.target.closest<HTMLButtonElement>('[data-art-src]');
+    if (trigger) {
+      const image = viewer.querySelector<HTMLImageElement>('[data-art-full]');
+      const caption = viewer.querySelector('[data-art-full-caption]');
+      if (!image || !caption || !trigger.dataset.artSrc) return;
+      image.src = trigger.dataset.artSrc;
+      image.alt = trigger.dataset.artAlt ?? '';
+      caption.textContent = trigger.dataset.artCaption ?? '';
+      viewer.showModal();
+    } else if (
+      event.target === viewer ||
+      event.target.closest('[data-art-close]')
+    )
+      viewer.close();
+  });
+  document.addEventListener('astro:before-swap', () =>
+    document.querySelector<HTMLDialogElement>('.art-viewer[open]')?.close(),
+  );
+</script>

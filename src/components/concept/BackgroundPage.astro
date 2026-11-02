@@ -1,0 +1,71 @@
+---
+import PathPage from './PathPage.astro';
+import type { chakras } from '../../data/chakras';
+import { Content, frontmatter } from '../../content/background.md';
+interface Props {
+  chakra: (typeof chakras)[number];
+  index: number;
+}
+interface BackgroundCopy {
+  opening?: string;
+  timelineHeading?: string;
+  timeline?: {
+    period?: string;
+    title: string;
+    place?: string;
+    description?: string;
+  }[];
+  skillsHeading?: string;
+  skills?: { title: string; items?: string[] }[];
+}
+const { chakra, index } = Astro.props;
+const copy = frontmatter as BackgroundCopy;
+const timeline = (copy.timeline ?? []).filter((entry) => entry.title?.trim());
+const skills = (copy.skills ?? []).filter(
+  (group) => group.title?.trim() && group.items?.some((item) => item.trim()),
+);
+---
+
+<PathPage chakra={chakra} index={index} opening={copy.opening}>
+  {
+    timeline.length > 0 && (
+      <section class="page-section" aria-labelledby="foundation-heading">
+        <h2 id="foundation-heading">
+          {copy.timelineHeading ?? 'The foundation'}
+        </h2>
+        {timeline.map((entry) => (
+          <div class="foundation-entry">
+            <p class="entry-meta">{entry.period}</p>
+            <div>
+              <h3>{entry.title}</h3>
+              {entry.place && <p class="entry-place">{entry.place}</p>}
+              {entry.description && <p>{entry.description}</p>}
+            </div>
+          </div>
+        ))}
+      </section>
+    )
+  }
+  {
+    skills.length > 0 && (
+      <section class="page-section" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">{copy.skillsHeading ?? 'Tools & skills'}</h2>
+        <div class="skill-groups">
+          {skills.map((group) => (
+            <section class="skill-group">
+              <h3>{group.title}</h3>
+              <ul class="skill-list">
+                {group.items
+                  ?.filter((item) => item.trim())
+                  .map((item) => (
+                    <li>{item}</li>
+                  ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
+    )
+  }
+  <div class="page-prose"><Content /></div>
+</PathPage>

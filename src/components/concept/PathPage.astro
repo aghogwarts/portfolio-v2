@@ -1,0 +1,423 @@
+---
+import ChakraSymbol from './ChakraSymbol.astro';
+import type { chakras } from '../../data/chakras';
+interface Props {
+  chakra: (typeof chakras)[number];
+  index: number;
+  opening?: string;
+}
+const { chakra, index, opening } = Astro.props;
+---
+
+<article class="concept-detail path-page" style={'--selected:' + chakra.color}>
+  <header class="path-introduction">
+    <p class="eyebrow path-heading">
+      <a href="/concept/" class="path-home" aria-label="AG — prototype home"
+        >AG</a
+      >
+      <span aria-hidden="true">/</span><span>SEVEN PATHS</span>
+    </p>
+    <div class="detail-title">
+      <ChakraSymbol petals={chakra.petals} index={index} /><h1>
+        {chakra.title}
+      </h1>
+    </div>
+    <div class="mapping">
+      <span>{chakra.name}</span><span>{chakra.meaning}</span>
+    </div>
+    {opening?.trim() && <p class="path-opening">{opening}</p>}
+  </header>
+  <div class="path-content"><slot /></div>
+</article>
+<style>
+  .path-page {
+    max-width: 1200px;
+  }
+  .path-introduction {
+    max-width: 700px;
+  }
+  .path-opening {
+    color: #c0c5b8;
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 30px 0 0;
+    max-width: 55ch;
+  }
+  .path-content {
+    margin-top: 46px;
+  }
+  .path-content :global(.page-section + .page-section),
+  .path-content :global(.page-prose:not(:first-child)) {
+    margin-top: 52px;
+  }
+  .path-content :global(h2) {
+    font: normal 28px/1.3 var(--font-display);
+    letter-spacing: -0.025em;
+    margin: 0 0 26px;
+  }
+  .path-content :global(h3) {
+    font: normal 23px/1.3 var(--font-condensed);
+    margin: 0 0 10px;
+  }
+  .path-content :global(p),
+  .path-content :global(li) {
+    color: #a3ab9a;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+  .path-content :global(p) {
+    margin: 0 0 14px;
+  }
+  .path-content :global(a) {
+    color: var(--selected);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .path-content :global(a:hover) {
+    color: #e6e4dc;
+  }
+  .path-content :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  .path-content :global(figure) {
+    margin: 0;
+  }
+  .path-content :global(figcaption) {
+    margin-top: 12px;
+    color: #899180;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .path-content :global(.entry-meta) {
+    color: #899180;
+    font: 10px/1.8 var(--font-mono);
+    letter-spacing: 0.05em;
+    margin: 0 0 12px;
+  }
+  .path-content :global(.image-placeholder) {
+    display: grid;
+    place-items: center;
+    border: 1px dashed #444b40;
+    background: #1a1d19;
+    color: #899180;
+    font: 12px/1.6 var(--font-mono);
+    padding: 24px;
+    text-align: center;
+    aspect-ratio: 4/3;
+  }
+  .path-content :global(.page-prose) {
+    max-width: 62ch;
+  }
+  .path-content :global(.page-prose:empty) {
+    display: none;
+  }
+  .path-content :global(.page-prose h2:not(:first-child)) {
+    margin-top: 36px;
+  }
+  .path-content :global(.page-prose img) {
+    margin: 24px 0;
+  }
+  /* Background: a quiet chronology and plain text skills. */
+  .path-content :global(.foundation-entry) {
+    display: grid;
+    grid-template-columns: 125px minmax(0, 1fr);
+    gap: 28px;
+    padding: 24px 0;
+    border-top: 1px solid #353a30;
+  }
+  .path-content :global(.foundation-entry .entry-meta) {
+    margin-top: 4px;
+  }
+  .path-content :global(.entry-place) {
+    color: #c0c5b8;
+    margin-bottom: 8px;
+  }
+  .path-content :global(.skill-groups) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .path-content :global(.skill-group) {
+    border-top: 1px solid #353a30;
+    padding-top: 18px;
+  }
+  .path-content :global(.skill-list) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .path-content :global(.skill-list li) {
+    font-size: 14px;
+  }
+  /* Art: staggered images, with no empty clickable frames. */
+  .path-content :global(.art-gallery) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 42px 32px;
+    align-items: start;
+  }
+  .path-content :global(.art-work:nth-child(3n + 2)) {
+    margin-top: 56px;
+  }
+  .path-content :global(.art-image),
+  .path-content :global(.art-work .image-placeholder) {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+  }
+  .path-content :global(.art-work:nth-child(3n + 2) .art-image),
+  .path-content :global(.art-work:nth-child(3n + 2) .image-placeholder) {
+    aspect-ratio: 4/3;
+  }
+  .path-content :global(.art-open) {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .path-content :global(.art-open img) {
+    transition: filter 0.15s;
+  }
+  .path-content :global(.art-open:hover img) {
+    filter: brightness(1.1);
+  }
+  .path-content :global(.art-work h3) {
+    margin: 16px 0 6px;
+  }
+  .path-content :global(.art-work p) {
+    font-size: 14px;
+  }
+  .path-content :global(.art-viewer) {
+    width: min(1000px, calc(100% - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    padding: 52px 24px 24px;
+    border: 1px solid #444b40;
+    background: #171a15;
+    color: #e6e4dc;
+  }
+  .path-content :global(.art-viewer::backdrop) {
+    background: #000c;
+  }
+  .path-content :global(.art-viewer img) {
+    max-height: calc(100dvh - 160px);
+    width: auto;
+    max-width: 100%;
+    margin: auto;
+    object-fit: contain;
+  }
+  .path-content :global(.art-close) {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    border: 0;
+    background: transparent;
+    width: 40px;
+    height: 40px;
+    font-size: 26px;
+  }
+  /* Projects: one featured piece followed by a two-column list. */
+  .path-content :global(.project-feature) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+    border-top: 1px solid #353a30;
+    padding-top: 26px;
+  }
+  .path-content :global(.project-image) {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+  }
+  .path-content :global(.project-feature h3) {
+    font: normal 30px/1.25 var(--font-display);
+    letter-spacing: -0.025em;
+  }
+  .path-content :global(.project-grid) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 30px;
+  }
+  .path-content :global(.project-entry) {
+    border-top: 1px solid #353a30;
+    padding-top: 20px;
+  }
+  .path-content :global(.project-entry h3) {
+    margin-top: 18px;
+  }
+  .path-content :global(.project-links) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 18px;
+    font-size: 13px;
+  }
+  /* Journey: year groups and a continuous dated log. */
+  .path-content :global(.journey-year) {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 32px;
+  }
+  .path-content :global(.journey-year + .journey-year) {
+    margin-top: 42px;
+  }
+  .path-content :global(.journey-year > h2) {
+    color: var(--selected);
+    font-size: 25px;
+  }
+  .path-content :global(.journey-log) {
+    border-left: 1px solid #444b40;
+    padding-left: 28px;
+  }
+  .path-content :global(.journey-entry) {
+    position: relative;
+    padding-bottom: 32px;
+  }
+  .path-content :global(.journey-entry:last-child) {
+    padding-bottom: 0;
+  }
+  .path-content :global(.journey-entry::before) {
+    content: '';
+    position: absolute;
+    left: -32px;
+    top: 6px;
+    width: 7px;
+    height: 7px;
+    background: var(--selected);
+    border-radius: 50%;
+  }
+  .path-content :global(.journey-entry img) {
+    width: 100%;
+    margin-top: 18px;
+  }
+  /* Notebook: editorial rows; notes open in place. */
+  .path-content :global(.notebook-list) {
+    border-bottom: 1px solid #353a30;
+  }
+  .path-content :global(.notebook-entry) {
+    border-top: 1px solid #353a30;
+    padding: 24px 0;
+  }
+  .path-content :global(.notebook-summary) {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 22px;
+  }
+  .path-content :global(summary.notebook-summary) {
+    cursor: pointer;
+    list-style: none;
+  }
+  .path-content :global(summary.notebook-summary::-webkit-details-marker) {
+    display: none;
+  }
+  .path-content :global(.notebook-title) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .path-content :global(.notebook-title h3) {
+    margin-bottom: 8px;
+  }
+  .path-content :global(.notebook-note-copy),
+  .path-content :global(.notebook-note-copy .entry-meta) {
+    display: block;
+  }
+  .path-content :global(.notebook-note-title) {
+    font: normal 23px/1.3 var(--font-condensed);
+    margin-bottom: 8px;
+  }
+  .path-content :global(.notebook-description) {
+    display: block;
+    color: #a3ab9a;
+    font-size: 15px;
+    line-height: 1.85;
+    margin-bottom: 14px;
+  }
+  .path-content :global(.note-indicator) {
+    color: var(--selected);
+    font: 20px var(--font-body);
+  }
+  .path-content :global(details[open] .note-indicator) {
+    transform: rotate(45deg);
+  }
+  .path-content :global(.note-body) {
+    margin: 18px 0 0 122px;
+    padding: 18px 0 0;
+    border-top: 1px solid #353a30;
+    max-width: 62ch;
+  }
+  .path-content :global(.note-body p) {
+    white-space: pre-line;
+  }
+  /* Contact: visible address, with optional secondary destinations. */
+  .path-content :global(.contact-address) {
+    margin: 0 0 20px;
+  }
+  .path-content :global(.contact-address a) {
+    display: inline-block;
+    font: normal clamp(23px, 3.5vw, 43px)/1.4 var(--font-display);
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+  .path-content :global(.contact-note) {
+    max-width: 52ch;
+  }
+  .path-content :global(.contact-links) {
+    border-top: 1px solid #353a30;
+    padding-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 30px;
+    font-size: 15px;
+  }
+  @media (max-width: 760px) {
+    .path-opening {
+      font-size: 16px;
+    }
+    .path-content {
+      margin-top: 34px;
+    }
+    .path-content :global(.page-section + .page-section),
+    .path-content :global(.page-prose:not(:first-child)) {
+      margin-top: 38px;
+    }
+    .path-content :global(.foundation-entry) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      padding: 20px 0;
+    }
+    .path-content :global(.skill-groups),
+    .path-content :global(.art-gallery),
+    .path-content :global(.project-grid),
+    .path-content :global(.project-feature) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .path-content :global(.art-work:nth-child(3n + 2)) {
+      margin-top: 0;
+    }
+    .path-content :global(.art-work .art-image),
+    .path-content :global(.art-work .image-placeholder) {
+      max-height: 65svh;
+    }
+    .path-content :global(.journey-year) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .path-content :global(.notebook-summary) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+    .path-content :global(.note-body) {
+      margin-left: 0;
+    }
+  }
+</style>

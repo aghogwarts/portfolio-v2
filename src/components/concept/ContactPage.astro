@@ -1,0 +1,50 @@
+---
+import PathPage from './PathPage.astro';
+import type { chakras } from '../../data/chakras';
+import { Content, frontmatter } from '../../content/contact.md';
+interface Props {
+  chakra: (typeof chakras)[number];
+  index: number;
+}
+interface ContactCopy {
+  opening?: string;
+  email?: string;
+  note?: string;
+  linksHeading?: string;
+  links?: { label: string; href: string }[];
+}
+const { chakra, index } = Astro.props;
+const copy = frontmatter as ContactCopy;
+const email = copy.email?.trim();
+const links = (copy.links ?? []).filter(
+  (link) => link.label?.trim() && link.href?.trim(),
+);
+---
+
+<PathPage chakra={chakra} index={index} opening={copy.opening}>
+  {
+    (email || copy.note?.trim()) && (
+      <section class="page-section" aria-label="Email contact">
+        {email && (
+          <p class="contact-address">
+            <a href={'mailto:' + email}>{email}</a>
+          </p>
+        )}
+        {copy.note?.trim() && <p class="contact-note">{copy.note}</p>}
+      </section>
+    )
+  }
+  {
+    links.length > 0 && (
+      <section class="page-section" aria-labelledby="contact-links-heading">
+        <h2 id="contact-links-heading">{copy.linksHeading ?? 'Elsewhere'}</h2>
+        <div class="contact-links">
+          {links.map((link) => (
+            <a href={link.href}>{link.label} ↗</a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+  <div class="page-prose"><Content /></div>
+</PathPage>

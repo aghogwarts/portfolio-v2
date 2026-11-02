@@ -1,0 +1,78 @@
+---
+import PathPage from './PathPage.astro';
+import type { chakras } from '../../data/chakras';
+import { Content, frontmatter } from '../../content/journey.md';
+interface Props {
+  chakra: (typeof chakras)[number];
+  index: number;
+}
+interface JourneyCopy {
+  opening?: string;
+  years?: {
+    year: string | number;
+    entries?: {
+      date?: string;
+      title: string;
+      paragraphs?: string[];
+      image?: string;
+      alt?: string;
+      caption?: string;
+      link?: { label: string; href: string };
+    }[];
+  }[];
+}
+const { chakra, index } = Astro.props;
+const copy = frontmatter as JourneyCopy;
+const years = (copy.years ?? [])
+  .map((year) => ({
+    ...year,
+    entries: (year.entries ?? []).filter((entry) => entry.title?.trim()),
+  }))
+  .filter((year) => year.entries.length > 0);
+---
+
+<PathPage chakra={chakra} index={index} opening={copy.opening}>
+  {
+    years.length > 0 && (
+      <section class="page-section" aria-label="Journey log">
+        {years.map((year) => (
+          <section class="journey-year" aria-label={String(year.year)}>
+            <h2>{year.year}</h2>
+            <div class="journey-log">
+              {year.entries.map((entry) => (
+                <article class="journey-entry">
+                  {entry.date && <p class="entry-meta">{entry.date}</p>}
+                  <h3>{entry.title}</h3>
+                  {entry.paragraphs
+                    ?.filter((paragraph) => paragraph.trim())
+                    .map((paragraph) => (
+                      <p>{paragraph}</p>
+                    ))}
+                  {entry.image?.trim() && (
+                    <figure>
+                      <img
+                        src={entry.image}
+                        alt={entry.alt ?? ''}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      {entry.caption && (
+                        <figcaption>{entry.caption}</figcaption>
+                      )}
+                    </figure>
+                  )}
+                  {entry.link?.href?.trim() && (
+                    <p>
+                      <a href={entry.link.href}>{entry.link.label} ↗</a>
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
+      </section>
+    )
+  }
+  <div class="page-prose"><Content /></div>
+</PathPage>

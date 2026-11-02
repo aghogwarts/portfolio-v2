@@ -1,0 +1,119 @@
+---
+import PathPage from './PathPage.astro';
+import type { chakras } from '../../data/chakras';
+import { Content, frontmatter } from '../../content/projects.md';
+interface Props {
+  chakra: (typeof chakras)[number];
+  index: number;
+}
+interface Project {
+  title: string;
+  description?: string;
+  image?: string;
+  alt?: string;
+  technologies?: string[];
+  links?: { label: string; href: string }[];
+}
+interface ProjectsCopy {
+  opening?: string;
+  featuredHeading?: string;
+  featured?: Project;
+  collectionHeading?: string;
+  projects?: Project[];
+}
+const { chakra, index } = Astro.props;
+const copy = frontmatter as ProjectsCopy;
+const featured = copy.featured?.title?.trim() ? copy.featured : undefined;
+const projects = (copy.projects ?? []).filter((project) =>
+  project.title?.trim(),
+);
+---
+
+<PathPage chakra={chakra} index={index} opening={copy.opening}>
+  {
+    featured && (
+      <section class="page-section" aria-labelledby="featured-heading">
+        <h2 id="featured-heading">
+          {copy.featuredHeading ?? 'Featured project'}
+        </h2>
+        <div class="project-feature">
+          {featured.image?.trim() ? (
+            <img
+              class="project-image"
+              src={featured.image}
+              alt={featured.alt ?? ''}
+              width="640"
+              height="480"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <div class="image-placeholder">Your project image</div>
+          )}
+          <div>
+            <h3>{featured.title}</h3>
+            {featured.description && <p>{featured.description}</p>}
+            {(featured.technologies?.length ?? 0) > 0 && (
+              <p class="entry-meta">{featured.technologies?.join(' / ')}</p>
+            )}
+            {featured.links?.some((link) => link.href?.trim()) && (
+              <div class="project-links">
+                {featured.links
+                  .filter((link) => link.href?.trim())
+                  .map((link) => (
+                    <a href={link.href}>{link.label} ↗</a>
+                  ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    )
+  }
+  {
+    projects.length > 0 && (
+      <section
+        class="page-section"
+        aria-labelledby="project-collection-heading"
+      >
+        <h2 id="project-collection-heading">
+          {copy.collectionHeading ?? 'More things I have built'}
+        </h2>
+        <div class="project-grid">
+          {projects.map((project) => (
+            <article class="project-entry">
+              {project.image?.trim() ? (
+                <img
+                  class="project-image"
+                  src={project.image}
+                  alt={project.alt ?? ''}
+                  width="600"
+                  height="450"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div class="image-placeholder">Your project image</div>
+              )}
+              <h3>{project.title}</h3>
+              {project.description && <p>{project.description}</p>}
+              {(project.technologies?.length ?? 0) > 0 && (
+                <p class="entry-meta">{project.technologies?.join(' / ')}</p>
+              )}
+              {project.links?.some((link) => link.href?.trim()) && (
+                <div class="project-links">
+                  {project.links
+                    .filter((link) => link.href?.trim())
+                    .map((link) => (
+                      <a href={link.href}>{link.label} ↗</a>
+                    ))}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
+  <div class="page-prose"><Content /></div>
+</PathPage>
