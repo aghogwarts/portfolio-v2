@@ -171,7 +171,7 @@ function initialise() {
       ) {
         event.preventDefault();
         close();
-        void navigate('/concept/');
+        void navigate('/');
         return;
       }
       if (!stage!.contains(target)) close();
@@ -195,14 +195,14 @@ function initialise() {
       event.preventDefault();
       if (document.body.dataset.section) {
         close();
-        void navigate('/concept/');
+        void navigate('/');
       } else if (open) close(true);
     },
     { signal },
   );
   resetRoute();
 
-  // Three.js is requested only on the concept routes. Navigation works without WebGL.
+  // Load the figure separately; navigation also works without WebGL.
   import('./meditation-figure')
     .then(({ mountFigure }) => {
       if (!signal.aborted) disposeFigure = mountFigure(stage!);

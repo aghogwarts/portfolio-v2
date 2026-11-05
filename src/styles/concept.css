@@ -1,4 +1,4 @@
-/* Isolated design study: none of these rules are imported by the existing site. */
+/* Shared presentation for the seven-path portfolio. */
 :root {
   color-scheme: dark;
   --font-display: 'Playfair Display', Georgia, serif;
@@ -62,10 +62,11 @@ body.concept {
   z-index: 30;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: 30px 5vw;
 }
 .ag-home {
+  margin-right: auto;
   font-family: var(--font-display);
   font-weight: bold;
   font-size: 30px;
@@ -89,10 +90,6 @@ body.concept {
 .study-label span {
   color: #777b71;
   margin-left: 15px;
-}
-.exit-study {
-  font-size: 11px;
-  color: #aaa99f !important;
 }
 .concept main {
   position: relative;
@@ -151,14 +148,6 @@ body.concept {
   padding: 24px 5vw;
   color: #969c8d;
   font-size: 9px;
-}
-.concept-footer i {
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  background: #989a88;
-  border-radius: 50%;
-  margin: 0 10px 2px;
 }
 .escape-label {
   color: #747c6d;
@@ -557,9 +546,6 @@ body.concept {
   .concept-footer {
     font-size: 8px;
     padding: 25px 6vw;
-  }
-  .concept-footer > span:nth-child(2) {
-    display: none;
   }
 }
 .context-trigger {

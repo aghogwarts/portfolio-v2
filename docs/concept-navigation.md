@@ -1,26 +1,48 @@
-# Charcoal chakra navigation study
+# Seven-path portfolio
 
-Status: local prototype for review. No deployment, commit, or VPS changes.
+Status: the redesign is the primary site on `main`, promoted on 2026-11-05.
+`master` preserves the older website and remains the automatic deployment branch.
+The promotion is local source work; it does not switch deployment or publish it.
 
 ## Preview
 
 From the project folder, run `npm run dev` and open
-<http://localhost:4321/concept/>. If Astro reports another port, use that port.
-The existing homepage remains at `/`.
+<http://localhost:4321/>. If Astro reports another port, use that port.
+The landing page is `/`; its seven destinations use clean root-level paths.
 
-Normal `npm run build` excludes all `/concept/` routes. The optional PowerShell
-command below includes them in a local production preview; remove the variable
-afterwards so it does not accidentally affect a later build.
+Normal `npm run build` includes all eight pages. No special build flag is needed.
+To inspect the built version locally:
 
 ```powershell
-$env:PORTFOLIO_CONCEPT = '1'
 npm run build
-Remove-Item Env:PORTFOLIO_CONCEPT
 npm run preview
 ```
 
-The prototype also has `noindex,nofollow` metadata. This is not authentication;
-the build exclusion is what keeps its routes out of a normal deployment.
+The development-only build exclusion and noindex metadata are removed. Each page
+has a canonical URL, description, Open Graph/Twitter preview, favicon and JSON-LD
+metadata carried over from the older site's SEO setup. The sitemap lists all
+eight root routes. Content still contains editable placeholders; review those
+before the eventual public release.
+
+There are no `/concept/` aliases. The route source is `src/pages/[...section].astro`;
+the names `Concept.astro`, `src/components/concept/` and `concept.css` remain
+internal implementation names. Removing the prefix did not redesign the figure,
+fonts, palette, navigation movement or individual page layouts. The old homepage
+and Journey page source remain available on `master`; existing legacy data/assets
+and the commented contact form component are retained on `main` for reference.
+
+The Actions push filter still targets `master`. Default branch selection is
+independent of deployment. The release switch to `main` is a separate step;
+manual dispatch is still possible because the workflow has no branch job guard.
+
+Promotion validation (2026-11-05): one ordinary `npm run build` generated exactly
+eight pages, including the redesigned homepage and Journey route, with no
+`/concept/` output. A focused generated-HTML check verified every navigation
+destination, root/section identity, canonical/social URLs, valid page-specific
+JSON-LD, the eight sitemap entries and preserved icon/preview assets. The existing
+Three.js chunk-size warning remains. Browser visual/interaction QA was not
+repeated under the previously encountered local networking restriction. No
+commit, push, workflow change, deployment or server modification was made.
 
 ## Interaction
 
@@ -33,10 +55,10 @@ the build exclusion is what keeps its routes out of a normal deployment.
   The hero keeps a short hover/tap instruction without a separate Explore button.
 - Enter or Space activates the figure button. Arrow Down opens it and focuses
   the first destination; Tab moves through the links.
-- Each destination has a real sample route, a matching symbol, and an explanation
+- Each destination has a real route, a matching symbol, and an explanation
   of the personal metaphor. These are placeholders, not completed content pages.
 - Inner pages have one `AG / SEVEN PATHS` heading, replacing the numbered eyebrow,
-  header AG, and Back to the centre link. AG returns to `/concept/`.
+  header AG, and Back to the centre link. AG returns to `/`.
   Escape on an inner page returns home; Escape on the
   home page closes the navigation. Editable fields and open dialogs take priority.
 - Astro's ClientRouter keeps the document navigation smooth and persists the same
@@ -167,10 +189,10 @@ They are not reproductions of the Wikimedia symbols considered during research.
 No third-party model or artwork license is required for these originals.
 Three.js itself is MIT-licensed; its license remains in its npm package.
 
-The prototype has an isolated layout and stylesheet. Chakra labels, mapping, and
+The portfolio uses a shared layout and stylesheet. Chakra labels, mapping, and
 positions live in `src/data/chakras.ts`. Source files under `src/components/concept/`,
 `src/layouts/Concept.astro`, `src/styles/concept.css`, the concept scripts, and
-`src/pages/concept/[...section].astro` implement the experiment.
+`src/pages/[...section].astro` implement the site.
 
 References: [Astro transitions](https://docs.astro.build/en/guides/view-transitions/),
 [Three.js documentation](https://threejs.org/docs/).
@@ -178,7 +200,7 @@ References: [Astro transitions](https://docs.astro.build/en/guides/view-transiti
 ## About Me content (Portrait-led)
 
 The About Me route now implements the selected Portrait-led layout at
-`/concept/about/`. Its content lives in `src/content/about.md`; the layout is in
+`/about/`. Its content lives in `src/content/about.md`; the layout is in
 `src/components/concept/AboutPage.astro`. Only About Me uses this component.
 
 - Edit `opening` and the `intro` paragraph list for the introduction.
@@ -195,26 +217,26 @@ The desktop layout places introduction and optional portrait side by side, with
 interests and personal background below. On narrow screens they stack. Existing
 fonts, chakra emblem, AG/Escape return and persistent corner navigation remain.
 All initial personal text is explicitly marked as placeholder content for Ansh
-to replace. The concept production guard is unchanged.
+to replace. All pages are included in the normal build.
 
-The concept-enabled build passed with the new Markdown import and About Me
+The earlier concept-enabled build passed with the new Markdown import and About Me
 route. Browser visual verification was unavailable under the current restricted
 local networking; inspect the layout with a locally started dev server.
 
 ## Other page layouts and content
 
-The six remaining concept pages now have distinct layouts, approved on 2026-11-02.
-All still live under `/concept/`; the existing public portfolio and its project
-and Journey content are untouched. About Me retains its Portrait-led component.
+The six other pages have distinct layouts, approved on 2026-11-02 and promoted
+to root paths on 2026-11-05. About Me retains its Portrait-led component. The
+earlier portfolio remains on `master`, rather than a second site inside `main`.
 
-| Route                  | Editable file               | Structure                                                        |
-| ---------------------- | --------------------------- | ---------------------------------------------------------------- |
-| `/concept/background/` | `src/content/background.md` | Education/experience timeline, grouped skills, optional Markdown |
-| `/concept/art/`        | `src/content/art.md`        | Staggered gallery with captions and enlarged-image dialog        |
-| `/concept/projects/`   | `src/content/projects.md`   | Featured project, two-column collection, optional Markdown       |
-| `/concept/journey/`    | `src/content/journey.md`    | Year groups, dated entries, paragraphs and optional photos/links |
-| `/concept/notebook/`   | `src/content/notebook.md`   | Expandable writing entries and annotated saved links             |
-| `/concept/contact/`    | `src/content/contact.md`    | Visible mailto address and optional social links                 |
+| Route          | Editable file               | Structure                                                        |
+| -------------- | --------------------------- | ---------------------------------------------------------------- |
+| `/background/` | `src/content/background.md` | Education/experience timeline, grouped skills, optional Markdown |
+| `/art/`        | `src/content/art.md`        | Staggered gallery with captions and enlarged-image dialog        |
+| `/projects/`   | `src/content/projects.md`   | Featured project, two-column collection, optional Markdown       |
+| `/journey/`    | `src/content/journey.md`    | Year groups, dated entries, paragraphs and optional photos/links |
+| `/notebook/`   | `src/content/notebook.md`   | Expandable writing entries and annotated saved links             |
+| `/contact/`    | `src/content/contact.md`    | Visible mailto address and optional social links                 |
 
 Each file contains commented YAML frontmatter with labelled placeholder text.
 Replace bracketed values, keep indentation, and duplicate/remove list items as
@@ -238,7 +260,7 @@ behaviour are preserved. Contact displays `namaste@anshgoyal.dev` exactly as the
 link text, linked to `mailto:namaste@anshgoyal.dev`. The original commented form
 is untouched. Projects and Journey are layout shells, not a content migration.
 
-Validation for this pass: one concept-enabled build generated all 10 routes.
+Validation for the earlier page-layout pass: a concept-enabled build generated all 10 then-existing routes.
 A focused check of the six generated pages confirmed their distinct layout
 markers, AG home links, removal of the old generic shell, no empty link/image
 destinations or forms, and the exact visible mailto address. The existing large
@@ -246,10 +268,11 @@ Three.js chunk warning remains. Browser visual and interaction verification is
 pending local review because local networking was restricted; the Art dialog
 will also need review after actual images are added. No deployment was made.
 
-## Validation and remaining design work
+## Historical checks and remaining design work
 
-The prototype built successfully. After adding the production guard, the normal
-build succeeded with only the two existing public routes. A focused browser review
+Before promotion, the prototype built successfully. After adding its former
+production guard, the normal build included only the two original public routes.
+A focused browser review at that time
 covered the rendered figure, all seven exposed links, Projects selection, Escape
 return, keyboard activation of AG, and a narrow-screen layout. This was not a full
 accessibility audit or a real-device touch test.
@@ -270,5 +293,7 @@ Background sources in the panel:
 and [Trish O’Sullivan, Chakras (2014)](https://doi.org/10.1007/978-1-4614-6086-2_104).
 The copy is a brief paraphrase; the personal page map remains Ansh's interpretation.
 
-Rollback: remove these new concept files and this note, then restore the dependency
-changes in `package.json` and `package-lock.json`. No existing page source was edited.
+The original prototype was additive. Its later promotion replaces the two old
+page entrypoints on `main`; use Git history for a targeted rollback of that change.
+Do not remove the figure, content files or dependencies to undo only the routing
+promotion. `master` remains the complete older-site archive/deployment source.

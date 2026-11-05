@@ -3,12 +3,60 @@ import { ClientRouter } from 'astro:transitions';
 import ChakraNavigation from '../components/concept/ChakraNavigation.astro';
 import ContextDialog from '../components/concept/ContextDialog.astro';
 import WireframeBackground from '../components/concept/WireframeBackground.astro';
+import { SITE } from '../data/portfolio';
 import '../styles/concept.css';
 interface Props {
   section?: string;
   title?: string;
+  description?: string;
 }
-const { section = '', title = 'Ansh Goyal' } = Astro.props;
+const {
+  section = '',
+  title,
+  description = 'Explore Ansh Goyal’s projects in software development, cybersecurity, AI, and embedded systems, alongside motorcycle rides and stories beyond the screen.',
+} = Astro.props;
+const pageTitle = title
+  ? title + ' | ' + SITE.name
+  : 'Ansh Goyal — Developer, Security & AI';
+const canonicalPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : Astro.url.pathname + '/';
+const canonicalURL = new URL(canonicalPath, Astro.site);
+const homeURL = new URL('/', Astro.site);
+const imageURL = new URL('/social-preview.png', Astro.site);
+const imageAlt = 'Ansh Goyal — Developer, Security & AI. anshgoyal.dev';
+const personID = new URL('#person', homeURL).href;
+const websiteID = new URL('#website', homeURL).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personID,
+      name: SITE.name,
+      url: homeURL.href,
+      sameAs: SITE.social.map(({ href }) => href),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': websiteID,
+      url: homeURL.href,
+      name: SITE.name + ' — Portfolio',
+      inLanguage: 'en',
+      author: { '@id': personID },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': canonicalURL.href + '#webpage',
+      url: canonicalURL.href,
+      name: pageTitle,
+      description,
+      inLanguage: 'en',
+      isPartOf: { '@id': websiteID },
+      about: { '@id': personID },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -16,8 +64,32 @@ const { section = '', title = 'Ansh Goyal' } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex,nofollow" />
-    <title>{title} — Navigation study</title>
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <link rel="canonical" href={canonicalURL.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:image" content={imageURL.href} />
+    <meta property="og:image:secure_url" content={imageURL.href} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL.href} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}
+    />
+    <link rel="icon" type="image/png" sizes="1024x1024" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,13 +104,12 @@ const { section = '', title = 'Ansh Goyal' } = Astro.props;
     <header class="concept-header">
       {
         !section && (
-          <a href="/concept/" class="ag-home" aria-label="AG — prototype home">
+          <a href="/" class="ag-home" aria-label="AG — home">
             AG<span>·</span>
           </a>
         )
       }
       <span class="study-label">A PERSONAL UNIVERSE</span>
-      <a href="/" data-astro-reload class="exit-study">Existing portfolio ↗</a>
     </header>
     <main id="concept-content" tabindex="-1">
       <slot />
@@ -46,8 +117,8 @@ const { section = '', title = 'Ansh Goyal' } = Astro.props;
     <ChakraNavigation />
     <ContextDialog />
     <footer class="concept-footer">
-      <span>ANSH GOYAL</span><span>LOCAL DESIGN STUDY <i></i> CHARCOAL</span
-      ><span>ESC <span class="escape-label">TO RETURN</span></span>
+      <span>ANSH GOYAL</span>
+      <span>ESC <span class="escape-label">TO RETURN</span></span>
     </footer>
   </body>
 </html>

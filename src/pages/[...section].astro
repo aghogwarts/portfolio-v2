@@ -1,13 +1,13 @@
 ---
-import Concept from '../../layouts/Concept.astro';
-import AboutPage from '../../components/concept/AboutPage.astro';
-import BackgroundPage from '../../components/concept/BackgroundPage.astro';
-import ArtPage from '../../components/concept/ArtPage.astro';
-import ProjectsPage from '../../components/concept/ProjectsPage.astro';
-import JourneyPage from '../../components/concept/JourneyPage.astro';
-import NotebookPage from '../../components/concept/NotebookPage.astro';
-import ContactPage from '../../components/concept/ContactPage.astro';
-import { chakras } from '../../data/chakras';
+import Portfolio from '../layouts/Concept.astro';
+import AboutPage from '../components/concept/AboutPage.astro';
+import BackgroundPage from '../components/concept/BackgroundPage.astro';
+import ArtPage from '../components/concept/ArtPage.astro';
+import ProjectsPage from '../components/concept/ProjectsPage.astro';
+import JourneyPage from '../components/concept/JourneyPage.astro';
+import NotebookPage from '../components/concept/NotebookPage.astro';
+import ContactPage from '../components/concept/ContactPage.astro';
+import { chakras } from '../data/chakras';
 
 interface Props {
   chakra: (typeof chakras)[number] | null;
@@ -15,8 +15,6 @@ interface Props {
 }
 
 export function getStaticPaths() {
-  // Keep the experiment out of the normal production build and deployment.
-  if (!import.meta.env.DEV && process.env.PORTFOLIO_CONCEPT !== '1') return [];
   return [
     { params: { section: undefined }, props: { chakra: null, index: -1 } },
     ...chakras.map((chakra, index) => ({
@@ -38,7 +36,11 @@ const pageComponents = {
 const Page = chakra ? pageComponents[chakra.slug] : undefined;
 ---
 
-<Concept section={chakra?.slug} title={chakra?.title}>
+<Portfolio
+  section={chakra?.slug}
+  title={chakra?.title}
+  description={chakra?.text}
+>
   {
     chakra && Page ? (
       <Page chakra={chakra} index={index} />
@@ -60,4 +62,4 @@ const Page = chakra ? pageComponents[chakra.slug] : undefined;
       </section>
     )
   }
-</Concept>
+</Portfolio>

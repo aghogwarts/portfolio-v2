@@ -29,7 +29,7 @@ import ChakraSymbol from './ChakraSymbol.astro';
       chakras.map((chakra, i) => (
         <a
           class="chakra-link"
-          href={`/concept/${chakra.slug}/`}
+          href={'/' + chakra.slug + '/'}
           style={`--chakra:${chakra.color};--x:${chakra.x}%;--y:${chakra.y}%;--rest:${chakra.rest}%`}
           data-section={chakra.slug}
         >
