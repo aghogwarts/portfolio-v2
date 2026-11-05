@@ -278,6 +278,13 @@ behaviour are preserved. Contact displays `namaste@anshgoyal.dev` exactly as the
 link text, linked to `mailto:namaste@anshgoyal.dev`. The original commented form
 is untouched. Projects and Journey are layout shells, not a content migration.
 
+Contact now places a mail outline beside the visible email address, followed
+directly by GitHub, LinkedIn and Twitter profile links with outline icons. There
+is no extra section heading. Labels, destinations and optional icon names live
+in `src/content/contact.md`; its profiles match the older site's `SITE.social`.
+Profile links open in a new tab with `noopener noreferrer`. The existing
+`Icon.astro` SVG component supplies the icons, with attribution in CREDITS.md.
+
 Validation for the earlier page-layout pass: a concept-enabled build generated all 10 then-existing routes.
 A focused check of the six generated pages confirmed their distinct layout
 markers, AG home links, removal of the old generic shell, no empty link/image

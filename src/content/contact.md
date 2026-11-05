@@ -5,14 +5,19 @@ opening: >-
 email: 'namaste@anshgoyal.dev'
 # Optional note; leave empty to hide it.
 note: ''
-linksHeading: 'Elsewhere'
-# Add real URLs when ready. Empty links and the empty section are omitted.
+# Optional icons: Github, Linkedin, Twitter. Omit icon for a text-only link.
+# Empty links are omitted. These profiles match the older portfolio.
 # links: [] removes all social links.
 links:
   - label: 'GitHub'
-    href: ''
+    href: 'https://github.com/aghogwarts'
+    icon: 'Github'
   - label: 'LinkedIn'
-    href: ''
+    href: 'https://www.linkedin.com/in/ansh-goyal/'
+    icon: 'Linkedin'
+  - label: 'Twitter'
+    href: 'https://twitter.com/anshg_'
+    icon: 'Twitter'
 ---
 
 <!-- Optional ordinary Markdown below. The original contact form stays

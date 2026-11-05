@@ -361,7 +361,10 @@ const { chakra, index, opening } = Astro.props;
     margin: 0 0 20px;
   }
   .path-content :global(.contact-address a) {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 100%;
     font: normal clamp(23px, 3.5vw, 43px)/1.4 var(--font-display);
     letter-spacing: -0.035em;
     overflow-wrap: anywhere;

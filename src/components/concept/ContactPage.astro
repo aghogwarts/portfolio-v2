@@ -1,5 +1,6 @@
 ---
 import PathPage from './PathPage.astro';
+import Icon from '../Icon.astro';
 import type { chakras } from '../../data/chakras';
 import { Content, frontmatter } from '../../content/contact.md';
 interface Props {
@@ -10,8 +11,11 @@ interface ContactCopy {
   opening?: string;
   email?: string;
   note?: string;
-  linksHeading?: string;
-  links?: { label: string; href: string }[];
+  links?: {
+    label: string;
+    href: string;
+    icon?: 'Github' | 'Linkedin' | 'Twitter';
+  }[];
 }
 const { chakra, index } = Astro.props;
 const copy = frontmatter as ContactCopy;
@@ -23,28 +27,66 @@ const links = (copy.links ?? []).filter(
 
 <PathPage chakra={chakra} index={index} opening={copy.opening}>
   {
-    (email || copy.note?.trim()) && (
-      <section class="page-section" aria-label="Email contact">
+    (email || copy.note?.trim() || links.length > 0) && (
+      <section class="page-section" aria-label="Contact details">
         {email && (
           <p class="contact-address">
-            <a href={'mailto:' + email}>{email}</a>
+            <a href={'mailto:' + email}>
+              <span class="contact-icon contact-mail-icon" aria-hidden="true">
+                <Icon name="Mail" size={20} />
+              </span>
+              <span class="contact-email-text">{email}</span>
+            </a>
           </p>
         )}
         {copy.note?.trim() && <p class="contact-note">{copy.note}</p>}
-      </section>
-    )
-  }
-  {
-    links.length > 0 && (
-      <section class="page-section" aria-labelledby="contact-links-heading">
-        <h2 id="contact-links-heading">{copy.linksHeading ?? 'Elsewhere'}</h2>
-        <div class="contact-links">
-          {links.map((link) => (
-            <a href={link.href}>{link.label} ↗</a>
-          ))}
-        </div>
+        {links.length > 0 && (
+          <div class="contact-links" role="group" aria-label="Social profiles">
+            {links.map((link) => (
+              <a
+                class="contact-social-link"
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.icon && (
+                  <span class="contact-icon" aria-hidden="true">
+                    <Icon name={link.icon} size={16} />
+                  </span>
+                )}
+                <span>{link.label}</span>
+              </a>
+            ))}
+          </div>
+        )}
       </section>
     )
   }
   <div class="page-prose"><Content /></div>
 </PathPage>
+
+<style>
+  .contact-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #353a30;
+    border-radius: 5px;
+    background: #1a1d19;
+  }
+  .contact-mail-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .contact-email-text {
+    min-width: 0;
+  }
+  .contact-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+</style>
