@@ -1,0 +1,56 @@
+Portfolio v2 — License scope
+
+Copyright (c) 2026 Ansh Goyal, for original contributions to the extent
+copyright or other applicable rights subsist.
+
+1. Reusable technical code — MIT
+
+The MIT License in LICENSE-MIT applies ONLY to these repository files:
+
+  src/scripts/meditation-figure.ts
+  src/scripts/meditation-sculpture.ts
+  src/scripts/meditation-anatomy.ts
+  src/scripts/meditation-garment.ts
+
+The same permission extends, to the extent the licensor holds relevant rights,
+to procedural geometry and material textures generated solely by these modules,
+and to code excerpts reproduced from these modules in documentation.
+
+These modules may be used, copied, modified, distributed, sublicensed and sold
+under the unmodified MIT terms, including preservation of the notices.
+Their use does not require adopting this portfolio's identity or presentation.
+The reservations below do not add restrictions to this MIT grant.
+
+2. Other original material — rights reserved
+
+Except for the express grant above, or a separately identified license, no
+license is granted to copy, adapt, redistribute or publish other original
+repository material in which Ansh Goyal holds rights. This includes the site's
+original visual composition and page layouts, the specific expressive
+presentation of the chakra-to-page mapping, original SVG emblem drawings,
+personal writing, original artwork, and personal branding.
+
+You are welcome to study the repository and apply the technical knowledge
+and techniques in your own work. Request permission before reusing the
+reserved original materials: namaste@anshgoyal.dev.
+
+This notice does not claim ownership of chakras, religious or cultural
+traditions, traditional symbols, names, facts, technical methods, abstract
+ideas, or independently created chakra-based navigation. It does not restrict
+uses permitted by applicable law, statutory exceptions, or applicable platform
+terms. Copyright protects qualifying expression rather than the idea itself.
+
+3. Third-party material
+
+Third-party dependencies, fonts, artwork and other material retain their
+respective authors' rights and licenses. This notice does not relicense them
+or grant rights the licensor does not hold. See CREDITS.md for identified sources,
+license links and provenance limitations. In particular, the supplied HUD
+favicon is not included in the MIT grant and its original source is unconfirmed.
+
+4. Repository-wide status
+
+This is a mixed-license repository, not a repository-wide MIT grant or a claim
+that the entire website is open-source software. LICENSE-MIT covers only the
+items expressly listed in section 1. Other documentation is not included in
+that grant merely because it describes the code.

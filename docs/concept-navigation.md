@@ -35,6 +35,24 @@ The Actions push filter still targets `master`. Default branch selection is
 independent of deployment. The release switch to `main` is a separate step;
 manual dispatch is still possible because the workflow has no branch job guard.
 
+## Attribution and reuse
+
+Creative direction and the personal chakra-to-page mapping are Ansh Goyal's.
+The chakra tradition itself is a cultural source, not exclusive property. The
+current simplified SVG emblems, fallback outline, wireframe and meditating figure
+were generated in code for this project with Codex assistance. Considered online
+artwork/model references are distinguished from incorporated assets in
+[CREDITS.md](../CREDITS.md), alongside background sources, fonts, libraries and
+the unconfirmed provenance of the supplied HUD favicon.
+
+[LICENSE](../LICENSE) defines the scope: only the four listed meditation
+renderer/geometry modules and their generated geometry/materials have the
+unmodified [MIT permission](../LICENSE-MIT). This grant permits reuse of that
+figure code and output in other projects. Other original presentation and
+content are reserved to the extent protected; this does not grant ownership of
+the underlying idea or restrict independent chakra-based navigation. Credits
+alone do not grant rights in someone else's material.
+
 Promotion validation (2026-11-05): one ordinary `npm run build` generated exactly
 eight pages, including the redesigned homepage and Journey route, with no
 `/concept/` output. A focused generated-HTML check verified every navigation

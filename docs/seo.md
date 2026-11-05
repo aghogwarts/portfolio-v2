@@ -1,25 +1,31 @@
 # Search and sharing metadata
 
 `astro.config.mjs` sets the public origin to `https://anshgoyal.dev`.
-`src/layouts/Base.astro` uses this origin for canonical URLs and the shared
+The active seven-path layout, `src/layouts/Concept.astro`, uses this origin for canonical URLs and the shared
 social image, including in local previews. Queries and fragments are excluded
 from canonical URLs, and page URLs use a trailing slash to match directory builds.
 
-The base layout supplies the homepage title and description, Open Graph and
+The active layout supplies the homepage title and description, Open Graph and
 Twitter card tags, and JSON-LD describing the Person, WebSite, and current
-WebPage. Journey overrides its title and description through layout props.
+WebPage. Each inner page supplies its title and description from `src/data/chakras.ts`.
+`src/layouts/Base.astro` is retained legacy code, not the active layout on `main`.
 These tags help search engines and sharing services understand the pages;
 they do not guarantee rankings, indexing, or a particular search appearance.
 
 `public/robots.txt` permits crawling and advertises `public/sitemap.xml`.
-The sitemap lists the two public pages. Add new page URLs to it when pages
-are introduced; individual trips currently use fragments within Journey,
-so they are not separate sitemap entries. Do not add artificial last-modified
-dates each time a build runs.
+The sitemap on `main` lists eight routes: `/`, `/about/`, `/background/`, `/art/`,
+`/projects/`, `/journey/`, `/notebook/`, and `/contact/`. No `/concept/` aliases
+remain, and a normal build includes all pages. Add new page URLs as they are
+introduced; do not add artificial last-modified dates each time a build runs.
+
+The former prototype build guard and `noindex,nofollow` tag are removed. This
+prepares the source for release, but does not publish it. Replace placeholder
+content and review page descriptions before switching deployment from `master`
+to `main`. The older deployed branch has its own layout and two-page sitemap.
 
 ## Social image
 
-`public/social-preview.png` is a 1200×630 PNG used by both pages.
+`public/social-preview.png` is a 1200×630 PNG shared by all eight pages.
 The editable text-and-shape source is `assets/social-preview.svg`.
 To regenerate it using Sharp, which is included in the current Astro dependency tree,
 run this from the project root after `npm ci`:
@@ -32,6 +38,10 @@ Font rendering uses the fonts installed on the rendering machine; review the
 PNG after regenerating it. When changing the image, use a new filename and
 update `imageURL` in the layout: the VPS serves image assets with a long-lived
 immutable cache header, and sharing services may also cache their previews.
+
+The favicon and Apple touch icon use `/favicon.png`. Fonts and image provenance
+are documented in [credits](../CREDITS.md); their reuse rights are separate from
+the technical-module license.
 
 ## After deployment
 
