@@ -1,6 +1,6 @@
 # Ansh Goyal — Portfolio
 
-A personal portfolio built around seven paths through my work, interests, and
+A personal portfolio built around seven interactions through my work, interests, and
 experiences. Built with Astro and Three.js, with a procedural meditating figure.
 
 ## Run locally

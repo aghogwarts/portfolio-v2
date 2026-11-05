@@ -24,7 +24,7 @@ import ChakraSymbol from './ChakraSymbol.astro';
     aria-expanded="false"
     aria-controls="chakra-links"
     aria-label="Explore the seven sections"></button>
-  <nav id="chakra-links" aria-label="Seven paths through the portfolio">
+  <nav id="chakra-links" aria-label="Seven interactions through the portfolio">
     {
       chakras.map((chakra, i) => (
         <a
@@ -49,16 +49,18 @@ import ChakraSymbol from './ChakraSymbol.astro';
   <button
     class="context-trigger"
     type="button"
-    aria-label="Why seven paths?"
+    aria-label="Why seven chakras?"
     aria-haspopup="dialog"
     aria-controls="chakra-context"
     hidden
     ><span aria-hidden="true">i</span><span
       class="context-hint"
-      aria-hidden="true">Why seven paths?</span
+      aria-hidden="true">Why seven chakras?</span
     ></button
   >
-  <span class="stage-caption" aria-hidden="true">SEVEN PATHS. ONE PERSON.</span>
+  <span class="stage-caption" aria-hidden="true"
+    >SEVEN CHAKRAS/INTERACTIONS.</span
+  >
 </div>
 <script>
   import '../../scripts/chakra-navigation';

@@ -1,4 +1,4 @@
-# Seven-path portfolio
+# Seven-interaction portfolio
 
 Status: the redesign is the primary site on `main`, promoted on 2026-11-05.
 `master` preserves the older website and remains the automatic deployment branch.
@@ -104,7 +104,7 @@ commit, push, workflow change, deployment or server modification was made.
   the first destination; Tab moves through the links.
 - Each destination has a real route, a matching symbol, and an explanation
   of the personal metaphor. These are placeholders, not completed content pages.
-- Inner pages have one `AG / SEVEN PATHS` heading, replacing the numbered eyebrow,
+- Inner pages have one `AG / SEVEN INTERACTIONS` heading, replacing the numbered eyebrow,
   header AG, and Back to the centre link. AG returns to `/`.
   Escape on an inner page returns home; Escape on the
   home page closes the navigation. Editable fields and open dialogs take priority.

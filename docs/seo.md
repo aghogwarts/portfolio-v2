@@ -1,7 +1,7 @@
 # Search and sharing metadata
 
 `astro.config.mjs` sets the public origin to `https://anshgoyal.dev`.
-The active seven-path layout, `src/layouts/Portfolio.astro`, uses this origin for canonical URLs and the shared
+The active seven-interaction layout, `src/layouts/Portfolio.astro`, uses this origin for canonical URLs and the shared
 social image, including in local previews. Queries and fragments are excluded
 from canonical URLs, and page URLs use a trailing slash to match directory builds.
 

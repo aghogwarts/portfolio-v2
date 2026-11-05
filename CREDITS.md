@@ -2,7 +2,7 @@
 
 ## Creative direction and implementation
 
-Creative direction, the seven-path portfolio navigation, and its personal
+Creative direction, the seven-interaction portfolio navigation, and its personal
 chakra-to-page associations: **Ansh Goyal**. Only the Geometric assets were
 developed for this project with assistance from OpenAI Codex.
 
