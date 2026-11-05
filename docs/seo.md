@@ -40,7 +40,12 @@ PNG after regenerating it. When changing the image, use a new filename and
 update `imageURL` in the layout: the VPS serves image assets with a long-lived
 immutable cache header, and sharing services may also cache their previews.
 
-The favicon and Apple touch icon use `/favicon.png`. Fonts and image provenance
+The favicon formats all use the supplied HUD artwork: `/favicon.ico` contains
+16, 32 and 48 pixel 32-bit bitmap entries plus a 256 pixel PNG entry;
+`/favicon.svg` is a self-contained SVG embedding the same 256 pixel PNG, not a
+vector redraw. The unchanged 1024 pixel `/favicon.png` remains a fallback and
+the Apple touch icon. The layout advertises all three favicon formats.
+Fonts and image provenance
 are documented in [credits](../CREDITS.md); their reuse rights are separate from
 the technical-module license.
 

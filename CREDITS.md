@@ -102,6 +102,9 @@ license and copyright notices if fonts are later downloaded or redistributed.
 - The HUD-style favicon was supplied by Ansh for the portfolio. Its original
   creator/source and reuse permission are not recorded. No third-party authorship
   or license is inferred, and it is excluded from the reusable-code grant.
+  The ICO and self-contained SVG are format conversions of that same PNG;
+  the SVG embeds raster artwork and is not a vector redraw. Conversion does
+  not change the original asset's provenance or grant additional rights.
 - The social-preview composition has an editable source at
   `assets/social-preview.svg` and a rendered PNG at `public/social-preview.png`.
   It is portfolio identity material, not part of the MIT module grant. The fonts
