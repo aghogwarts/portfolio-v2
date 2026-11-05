@@ -10,7 +10,7 @@ incident-specific server details.
 As of 2026-11-05:
 
 - `main` contains the redesign, served locally from `/` with seven inner pages.
-  A normal build includes all eight routes; no concept build flag is needed.
+  A normal build includes all eight routes; no special build flag is needed.
 - `master` preserves the older site and is still the automatic deployment branch.
 - `.github/workflows/deploy.yml` uses `push.branches: [master]`, plus manual
   `workflow_dispatch`. Making `main` GitHub's default branch does not change

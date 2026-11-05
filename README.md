@@ -16,7 +16,7 @@ Open the printed localhost URL. Use `npm run build` for a static build.
 Page content lives in `src/content/*.md`.
 
 `main` holds the redesign; `master` holds the older site and remains the deployment
-branch until release. See the [design/content guide](docs/concept-navigation.md),
+branch until release. See the [design/content guide](docs/architecture.md),
 [deployment guide](docs/deployment-guide.md), and [SEO notes](docs/seo.md).
 
 ## Reuse and credits

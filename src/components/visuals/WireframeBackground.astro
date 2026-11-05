@@ -42,40 +42,40 @@ const columns = Array.from({ length: 46 }, (_, i) =>
   transition:persist="wireframe-background"
 >
   <defs>
-    <radialGradient id="concept-mesh-edge" cx="67%" cy="63%" r="73%"
+    <radialGradient id="portfolio-mesh-edge" cx="67%" cy="63%" r="73%"
       ><stop offset="0" stop-color="white"></stop><stop
         offset=".58"
         stop-color="white"></stop><stop offset="1" stop-color="black"
       ></stop></radialGradient
     >
-    <radialGradient id="concept-mesh-copy" cx="24%" cy="38%" r="58%"
+    <radialGradient id="portfolio-mesh-copy" cx="24%" cy="38%" r="58%"
       ><stop offset="0" stop-color="black"></stop><stop
         offset=".3"
         stop-color="black"></stop><stop offset=".8" stop-color="white"
       ></stop></radialGradient
     >
-    <linearGradient id="concept-mesh-bottom" x1="0" y1="0" x2="0" y2="1"
+    <linearGradient id="portfolio-mesh-bottom" x1="0" y1="0" x2="0" y2="1"
       ><stop offset="0" stop-color="white"></stop><stop
         offset=".82"
         stop-color="white"></stop><stop offset="1" stop-color="black"
       ></stop></linearGradient
     >
-    <mask id="concept-mesh-edge-mask"
-      ><rect width="1000" height="600" fill="url(#concept-mesh-edge)"
+    <mask id="portfolio-mesh-edge-mask"
+      ><rect width="1000" height="600" fill="url(#portfolio-mesh-edge)"
       ></rect></mask
     >
-    <mask id="concept-mesh-copy-mask"
-      ><rect width="1000" height="600" fill="url(#concept-mesh-copy)"
+    <mask id="portfolio-mesh-copy-mask"
+      ><rect width="1000" height="600" fill="url(#portfolio-mesh-copy)"
       ></rect></mask
     >
-    <mask id="concept-mesh-bottom-mask"
-      ><rect width="1000" height="600" fill="url(#concept-mesh-bottom)"
+    <mask id="portfolio-mesh-bottom-mask"
+      ><rect width="1000" height="600" fill="url(#portfolio-mesh-bottom)"
       ></rect></mask
     >
   </defs>
-  <g mask="url(#concept-mesh-edge-mask)"
-    ><g mask="url(#concept-mesh-copy-mask)"
-      ><g mask="url(#concept-mesh-bottom-mask)"
+  <g mask="url(#portfolio-mesh-edge-mask)"
+    ><g mask="url(#portfolio-mesh-copy-mask)"
+      ><g mask="url(#portfolio-mesh-bottom-mask)"
         ><g fill="none" stroke="currentColor" stroke-width=".75">
           {
             [...rows, ...columns].map((d) => (

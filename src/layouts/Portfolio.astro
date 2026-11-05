@@ -1,10 +1,10 @@
 ---
 import { ClientRouter } from 'astro:transitions';
-import ChakraNavigation from '../components/concept/ChakraNavigation.astro';
-import ContextDialog from '../components/concept/ContextDialog.astro';
-import WireframeBackground from '../components/concept/WireframeBackground.astro';
-import { SITE } from '../data/portfolio';
-import '../styles/concept.css';
+import ChakraNavigation from '../components/navigation/ChakraNavigation.astro';
+import ContextDialog from '../components/navigation/ContextDialog.astro';
+import WireframeBackground from '../components/visuals/WireframeBackground.astro';
+import { SITE } from '../data/site';
+import '../styles/portfolio.css';
 interface Props {
   section?: string;
   title?: string;
@@ -98,10 +98,10 @@ const structuredData = {
     />
     <ClientRouter />
   </head>
-  <body class="concept" data-section={section}>
+  <body class="portfolio" data-section={section}>
     <WireframeBackground />
-    <a class="concept-skip" href="#concept-content">Skip to content</a>
-    <header class="concept-header">
+    <a class="portfolio-skip" href="#portfolio-content">Skip to content</a>
+    <header class="portfolio-header">
       {
         !section && (
           <a href="/" class="ag-home" aria-label="AG — home">
@@ -109,14 +109,14 @@ const structuredData = {
           </a>
         )
       }
-      <span class="study-label">FORTIS FORTUNA ADIUVAT</span>
+      <span class="site-motto">FORTIS FORTUNA ADIUVAT</span>
     </header>
-    <main id="concept-content" tabindex="-1">
+    <main id="portfolio-content" tabindex="-1">
       <slot />
     </main>
     <ChakraNavigation />
     <ContextDialog />
-    <footer class="concept-footer">
+    <footer class="portfolio-footer">
       <span>ANSH GOYAL</span>
       <span>ESC <span class="escape-label">TO RETURN</span></span>
     </footer>

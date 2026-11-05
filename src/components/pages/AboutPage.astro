@@ -1,5 +1,5 @@
 ---
-import ChakraSymbol from './ChakraSymbol.astro';
+import ChakraSymbol from '../navigation/ChakraSymbol.astro';
 import type { chakras } from '../../data/chakras';
 import { Content as AboutStory, frontmatter } from '../../content/about.md';
 
@@ -24,7 +24,10 @@ const interests = (copy.interests ?? []).filter(
 );
 ---
 
-<article class="concept-detail about-page" style={'--selected:' + chakra.color}>
+<article
+  class="portfolio-detail about-page"
+  style={'--selected:' + chakra.color}
+>
   <p class="eyebrow path-heading">
     <a href="/" class="path-home" aria-label="AG — home">AG</a>
     <span aria-hidden="true">/</span><span>SEVEN PATHS</span>

@@ -56,7 +56,7 @@ function initialise() {
     stage!.dispatchEvent(new Event('figure-neutral'));
     if (stage!.contains(document.activeElement)) {
       document
-        .querySelector<HTMLElement>('#concept-content')
+        .querySelector<HTMLElement>('#portfolio-content')
         ?.focus({ preventScroll: true });
     }
     close();

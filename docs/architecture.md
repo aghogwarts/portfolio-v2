@@ -24,12 +24,41 @@ metadata carried over from the older site's SEO setup. The sitemap lists all
 eight root routes. Content still contains editable placeholders; review those
 before the eventual public release.
 
-There are no `/concept/` aliases. The route source is `src/pages/[...section].astro`;
-the names `Concept.astro`, `src/components/concept/` and `concept.css` remain
-internal implementation names. Removing the prefix did not redesign the figure,
-fonts, palette, navigation movement or individual page layouts. The old homepage
-and Journey page source remain available on `master`; existing legacy data/assets
-and the commented contact form component are retained on `main` for reference.
+There are no `/concept/` aliases. The route source is `src/pages/[...section].astro`.
+The active layout is `src/layouts/Portfolio.astro` and shared stylesheet is
+`src/styles/portfolio.css`. The components are organised by responsibility:
+
+| Location                       | Responsibility                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------------- |
+| `src/pages/[...section].astro` | Generates the homepage and seven destination routes                             |
+| `src/layouts/Portfolio.astro`  | Metadata, fonts, shared page shell and persistent visuals                       |
+| `src/components/pages/`        | About, Background, Art, Projects, Journey, Notebook and Contact content layouts |
+| `src/components/navigation/`   | Chakra menu, emblems and information dialog                                     |
+| `src/components/visuals/`      | Procedural wireframe background                                                 |
+| `src/components/shared/`       | Common inner-page wrapper and the four used contact icons                       |
+| `src/scripts/`                 | Interaction handlers, figure renderer and geometry modules                      |
+| `src/content/*.md`             | Editable page content                                                           |
+| `src/data/chakras.ts`          | Seven destinations and their navigation/design metadata                         |
+| `src/data/site.ts`             | Site name and normalised Contact data shared by Contact and SEO                 |
+
+Contact links and email are edited once in `src/content/contact.md`. The
+site-data module supplies the same profile URLs to Contact and Person JSON-LD.
+Folder names beneath components organise code; only src/pages defines routes.
+
+The unused older components, Base layout, global CSS and trip collection loader
+have been removed from main. Useful original content and the deferred form are
+preserved under [docs/archive](archive/README.md); the three trip entries were
+moved unchanged. They are not imported or collected by the active application.
+The complete older website remains on master. No content was auto-filled into
+the new pages, and no font, spacing, colour or interaction redesign was made.
+
+Cleanup validation (2026-11-05): one normal build generated all eight routes.
+Rendered checks covered navigation, renamed style/focus hooks, the current motto,
+SVG mask/gradient references, and the same social URLs in Contact and Person
+metadata. The seven editable Markdown files, four model modules, workflow and
+license files were preserved; the three archived trip files were moved without
+byte changes. Browser visual QA remains pending local review. No commit, push,
+deployment, or change to master was made during cleanup.
 
 The Actions push filter still targets `master`. Default branch selection is
 independent of deployment. The release switch to `main` is a separate step;
@@ -107,7 +136,7 @@ Close, outside click, or Escape dismiss it and restore focus to the information
 button. Closing this dialog consumes Escape before home-navigation handling.
 Reduced motion and the production route guard remain in place.
 
-The concept uses the existing site's font families: Playfair Display for display
+The portfolio uses the existing site's font families: Playfair Display for display
 headings and initials, Barlow for body text, Barlow Condensed for supporting
 headings/navigation titles, and JetBrains Mono for small labels. Its Google Fonts
 stylesheet includes regular/italic Playfair faces to retain the prototype's
@@ -133,11 +162,11 @@ meanings. The crown symbol uses a reduced petal count for legibility.
 ## Assets and implementation
 
 The approved wireframe background is an original, static SVG surface, generated
-at build time in `src/components/concept/WireframeBackground.astro`. It sweeps
+at build time in `src/components/visuals/WireframeBackground.astro`. It sweeps
 across the lower viewport with a crest behind the figure. Soft masks fade it
 around the copy and toward the edges; the narrow layout keeps it in the lower
 60% of the viewport with slightly lower opacity. It sits behind content, ignores
-pointer events, and persists between concept routes. No animation loop, new
+pointer events, and persists between pages. No animation loop, new
 WebGL context, external image, or runtime JavaScript is needed for this background.
 Shape and visibility remain open for later refinement.
 
@@ -208,8 +237,8 @@ No third-party model or artwork license is required for these originals.
 Three.js itself is MIT-licensed; its license remains in its npm package.
 
 The portfolio uses a shared layout and stylesheet. Chakra labels, mapping, and
-positions live in `src/data/chakras.ts`. Source files under `src/components/concept/`,
-`src/layouts/Concept.astro`, `src/styles/concept.css`, the concept scripts, and
+positions live in `src/data/chakras.ts`. Source files under `src/components/`,
+`src/layouts/Portfolio.astro`, `src/styles/portfolio.css`, the navigation and figure scripts, and
 `src/pages/[...section].astro` implement the site.
 
 References: [Astro transitions](https://docs.astro.build/en/guides/view-transitions/),
@@ -219,7 +248,7 @@ References: [Astro transitions](https://docs.astro.build/en/guides/view-transiti
 
 The About Me route now implements the selected Portrait-led layout at
 `/about/`. Its content lives in `src/content/about.md`; the layout is in
-`src/components/concept/AboutPage.astro`. Only About Me uses this component.
+`src/components/pages/AboutPage.astro`. Only About Me uses this component.
 
 - Edit `opening` and the `intro` paragraph list for the introduction.
 - Set `photo.src` to an image path such as `/images/about.jpg`, with the file in
@@ -275,8 +304,7 @@ The shared `PathPage.astro` handles page identity and responsive styling; each
 page has its own component to render its content. Mobile layouts stack. Existing
 fonts, charcoal background, mesh, persistent model/navigation and AG/Escape home
 behaviour are preserved. Contact displays `namaste@anshgoyal.dev` exactly as the
-link text, linked to `mailto:namaste@anshgoyal.dev`. The original commented form
-is untouched. Projects and Journey are layout shells, not a content migration.
+link text, linked to `mailto:namaste@anshgoyal.dev`. The deferred form is preserved in docs/archive/contact-form.md. Projects and Journey are layout shells, not a content migration.
 
 Contact now places a mail outline beside the visible email address, followed
 directly by GitHub, LinkedIn and Twitter profile links with outline icons. There
@@ -303,7 +331,7 @@ return, keyboard activation of AG, and a narrow-screen layout. This was not a fu
 accessibility audit or a real-device touch test.
 
 The production builder warns that the Three.js chunk exceeds 500 kB minified.
-The 3D code is lazy-loaded by the concept navigation; shipping it calls for a later
+The 3D code is lazy-loaded by the chakra navigation; shipping it calls for a later
 performance/asset decision. Current geometry, typography, orbit arrangement,
 mobile presentation, and transitions are deliberately open for refinement.
 

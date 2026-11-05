@@ -1,14 +1,15 @@
 # Search and sharing metadata
 
 `astro.config.mjs` sets the public origin to `https://anshgoyal.dev`.
-The active seven-path layout, `src/layouts/Concept.astro`, uses this origin for canonical URLs and the shared
+The active seven-path layout, `src/layouts/Portfolio.astro`, uses this origin for canonical URLs and the shared
 social image, including in local previews. Queries and fragments are excluded
 from canonical URLs, and page URLs use a trailing slash to match directory builds.
 
 The active layout supplies the homepage title and description, Open Graph and
 Twitter card tags, and JSON-LD describing the Person, WebSite, and current
 WebPage. Each inner page supplies its title and description from `src/data/chakras.ts`.
-`src/layouts/Base.astro` is retained legacy code, not the active layout on `main`.
+The former Base layout has been removed from main; the older site remains on master.
+Social profile URLs come from src/content/contact.md via src/data/site.ts, so the visible Contact links and Person metadata stay in sync.
 These tags help search engines and sharing services understand the pages;
 they do not guarantee rankings, indexing, or a particular search appearance.
 

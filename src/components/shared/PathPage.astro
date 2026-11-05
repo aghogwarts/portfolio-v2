@@ -1,5 +1,5 @@
 ---
-import ChakraSymbol from './ChakraSymbol.astro';
+import ChakraSymbol from '../navigation/ChakraSymbol.astro';
 import type { chakras } from '../../data/chakras';
 interface Props {
   chakra: (typeof chakras)[number];
@@ -9,7 +9,10 @@ interface Props {
 const { chakra, index, opening } = Astro.props;
 ---
 
-<article class="concept-detail path-page" style={'--selected:' + chakra.color}>
+<article
+  class="portfolio-detail path-page"
+  style={'--selected:' + chakra.color}
+>
   <header class="path-introduction">
     <p class="eyebrow path-heading">
       <a href="/" class="path-home" aria-label="AG — home">AG</a>

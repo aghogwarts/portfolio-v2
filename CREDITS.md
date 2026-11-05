@@ -12,12 +12,12 @@ claim to invent chakras or represent a canonical traditional sequence.
 
 ## Chakra emblems and background
 
-The simplified lotus emblems in `src/components/concept/ChakraSymbol.astro`
+The simplified lotus emblems in `src/components/navigation/ChakraSymbol.astro`
 are drawn with generated SVG ellipses and geometric shapes. The current site
 does not incorporate downloaded Wikimedia chakra artwork. Traditional shapes
 and names are acknowledged as cultural sources, not claimed as exclusive property.
 
-The wireframe surface in `WireframeBackground.astro` and fallback figure outline
+The wireframe surface in `src/components/visuals/WireframeBackground.astro` and fallback figure outline
 were generated in code for this portfolio. The mesh-image examples discussed
 during design were visual references, not downloaded background assets.
 
@@ -55,7 +55,7 @@ upstream notices when redistributing their code or bundled output.
 ## Contact icons
 
 The Mail, Github, Linkedin and Twitter outline SVG paths are reused from the
-existing `src/components/Icon.astro` component and credited to
+existing `src/components/shared/Icon.astro` component and credited to
 [Lucide](https://github.com/lucide-icons/lucide/tree/0.468.0/icons), with
 [Feather](https://github.com/feathericons/feather) heritage. They use the same
 stroke treatment as the older contact section. They are third-party icon

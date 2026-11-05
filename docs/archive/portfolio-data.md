@@ -1,3 +1,10 @@
+# Older portfolio content
+
+Preserved from the former src/data/portfolio.ts for later content migration.
+This is a historical snapshot, not active site configuration. Edit src/content/\*.md
+and src/data/site.ts for the current site.
+
+```ts
 export const SITE = {
   name: 'Ansh Goyal',
   email: 'namaste@anshgoyal.dev',
@@ -169,3 +176,4 @@ export const HOBBIES = [
     desc: 'Thrillers, Philosophical, Science Fiction and Action. I love movies that connect with me on a deeper level. Hardcore Good Will Hunting and Dead Poets Society enthusiast :)',
   },
 ];
+```

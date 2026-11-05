@@ -1,12 +1,12 @@
 ---
-import Portfolio from '../layouts/Concept.astro';
-import AboutPage from '../components/concept/AboutPage.astro';
-import BackgroundPage from '../components/concept/BackgroundPage.astro';
-import ArtPage from '../components/concept/ArtPage.astro';
-import ProjectsPage from '../components/concept/ProjectsPage.astro';
-import JourneyPage from '../components/concept/JourneyPage.astro';
-import NotebookPage from '../components/concept/NotebookPage.astro';
-import ContactPage from '../components/concept/ContactPage.astro';
+import Portfolio from '../layouts/Portfolio.astro';
+import AboutPage from '../components/pages/AboutPage.astro';
+import BackgroundPage from '../components/pages/BackgroundPage.astro';
+import ArtPage from '../components/pages/ArtPage.astro';
+import ProjectsPage from '../components/pages/ProjectsPage.astro';
+import JourneyPage from '../components/pages/JourneyPage.astro';
+import NotebookPage from '../components/pages/NotebookPage.astro';
+import ContactPage from '../components/pages/ContactPage.astro';
 import { chakras } from '../data/chakras';
 
 interface Props {
@@ -45,7 +45,7 @@ const Page = chakra ? pageComponents[chakra.slug] : undefined;
     chakra && Page ? (
       <Page chakra={chakra} index={index} />
     ) : (
-      <section class="concept-intro">
+      <section class="portfolio-intro">
         <p class="eyebrow">A LITTLE CURIOUS. ALWAYS BECOMING.</p>
         <h1>
           Many sides.
