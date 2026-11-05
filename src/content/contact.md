@@ -1,6 +1,6 @@
 ---
 opening: >-
-  [A short invitation to get in touch, in your own words.]
+  If you wanna get in touch, work on something or just talk hit me up :) and check out my other profiles too
 # Keep the address visible as written; clicking it opens the visitor's mail app.
 email: 'namaste@anshgoyal.dev'
 # Optional note; leave empty to hide it.
