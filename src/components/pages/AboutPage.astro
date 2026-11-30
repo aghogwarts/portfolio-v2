@@ -26,7 +26,7 @@ const interests = (copy.interests ?? []).filter(
 
 <article
   class="portfolio-detail about-page"
-  style={'--selected:' + chakra.color}
+  style={'--chakra:' + chakra.color}
 >
   <p class="eyebrow path-heading">
     <a href="/" class="path-home" aria-label="AG — home">AG</a>
@@ -116,14 +116,14 @@ const interests = (copy.interests ?? []).filter(
     margin-top: 0;
   }
   .about-opening {
-    color: #e6e4dc;
+    color: var(--color-text);
     font-size: 19px;
     line-height: 1.7;
     margin: 30px 0 20px;
     max-width: 42ch;
   }
   .about-copy {
-    color: #a3ab9a;
+    color: var(--color-text-muted);
     font-size: 15px;
     line-height: 1.85;
     margin: 14px 0 0;
@@ -149,14 +149,14 @@ const interests = (copy.interests ?? []).filter(
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    border: 1px dashed #444b40;
-    background: #1a1d19;
-    color: #899180;
+    border: 1px dashed var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
     font-family: var(--font-mono);
     font-size: 12px;
   }
   .about-portrait figcaption {
-    color: #899180;
+    color: var(--color-text-muted);
     font-size: 12px;
     line-height: 1.7;
     margin-top: 12px;
@@ -179,7 +179,7 @@ const interests = (copy.interests ?? []).filter(
     gap: 28px;
   }
   .about-interest {
-    border-top: 1px solid #353a30;
+    border-top: 1px solid var(--color-border);
     padding-top: 16px;
   }
   .about-interest h3 {
@@ -190,7 +190,7 @@ const interests = (copy.interests ?? []).filter(
     margin: 0 0 10px;
   }
   .about-interest p {
-    color: #a3ab9a;
+    color: var(--color-text-muted);
     font-size: 14px;
     line-height: 1.8;
     margin: 0;
@@ -200,7 +200,7 @@ const interests = (copy.interests ?? []).filter(
   }
   .about-story :global(p),
   .about-story :global(li) {
-    color: #a3ab9a;
+    color: var(--color-text-muted);
     font-size: 15px;
     line-height: 1.85;
   }
@@ -217,7 +217,7 @@ const interests = (copy.interests ?? []).filter(
     margin: 28px 0 12px;
   }
   .about-story :global(a) {
-    color: var(--selected);
+    color: var(--chakra-foreground);
     text-underline-offset: 3px;
   }
   .about-story :global(img) {

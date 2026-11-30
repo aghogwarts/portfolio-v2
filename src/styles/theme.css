@@ -1,0 +1,43 @@
+:root {
+  color-scheme: dark;
+  --color-background: #101110;
+  --color-surface: #1a1d19;
+  --color-text: #e6e4dc;
+  --color-text-muted: #a3ab9a;
+  --color-border: #454b3d;
+  --color-accent: #e1c978;
+  --color-hero-accent: var(--color-accent);
+
+  --color-surface-hover: color-mix(in srgb, var(--color-surface), var(--color-text) 7%);
+  --color-glow: color-mix(in srgb, var(--color-background), var(--color-border) 38%);
+  --color-mesh: color-mix(in srgb, var(--color-text-muted), var(--color-background) 12%);
+  --mesh-opacity: 0.3;
+  --chakra-text-mix: 0%;
+}
+
+:root[data-theme='midnight'] {
+  --color-background: #010736;
+  --color-surface: #0d1c42;
+  --color-text: #fcf1d0;
+  --color-text-muted: #bac7e4;
+  --color-border: #22396f;
+  --color-accent: var(--color-text);
+  --color-hero-accent: #9eb6e0;
+  --color-glow: var(--color-border);
+  --color-mesh: var(--color-border);
+}
+
+:root[data-theme='oxblood'] {
+  color-scheme: dark;
+  --color-background: #790d16;
+  --color-surface: #5d0a11;
+  --color-text: #f5efe1;
+  --color-text-muted: color-mix(in srgb, var(--color-text) 88%, var(--color-background));
+  --color-border: #b9a18d;
+  --color-accent: #e5d3af;
+  --color-glow: color-mix(in srgb, var(--color-background), #f5efe1 10%);
+  --color-mesh: var(--color-accent);
+  --mesh-opacity: 0.15;
+  /* Lighten chakra foregrounds for contrast on burgundy. */
+  --chakra-text-mix: 58%;
+}

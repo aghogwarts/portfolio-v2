@@ -18,13 +18,14 @@ export function mountFigure(stage: HTMLElement): () => void {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.3;
+  // Keep the theme hue visible in the statue's highlights.
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 0.68;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 40);
   camera.position.set(0, 1.65, 6.3);
   camera.lookAt(0, 1.12, 0);
-  const figure = createMeditationSculpture();
+  const { group: figure, setAccent } = createMeditationSculpture();
   scene.add(figure);
   scene.add(new THREE.HemisphereLight('#e0e1df', '#151515', 1.5));
   const key = new THREE.DirectionalLight('#ececea', 3.3);
@@ -70,6 +71,23 @@ export function mountFigure(stage: HTMLElement): () => void {
   function requestRender() {
     if (!frame && !disposed) frame = requestAnimationFrame(render);
   }
+  const root = document.documentElement;
+  let currentAccent = '';
+  function syncAccent() {
+    const accent = getComputedStyle(root)
+      .getPropertyValue('--color-hero-accent')
+      .trim();
+    if (!accent || accent === currentAccent) return;
+    currentAccent = accent;
+    setAccent(new THREE.Color(accent));
+    requestRender();
+  }
+  const themeObserver = new MutationObserver(syncAccent);
+  themeObserver.observe(root, {
+    attributeFilter: ['data-theme', 'style'],
+  });
+  syncAccent();
+
   function resize() {
     const { width, height } = canvas.getBoundingClientRect();
     if (!width || !height) return;
@@ -141,6 +159,7 @@ export function mountFigure(stage: HTMLElement): () => void {
   return () => {
     disposed = true;
     cancelAnimationFrame(frame);
+    themeObserver.disconnect();
     resizeObserver.disconnect();
     stage.removeEventListener('pointermove', pointerMove);
     stage.removeEventListener('pointerleave', reset);

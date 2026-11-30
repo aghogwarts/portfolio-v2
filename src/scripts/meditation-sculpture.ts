@@ -6,7 +6,7 @@ import { createMeditationGarment } from './meditation-garment.ts';
 type Point = [number, number, number];
 
 /** Original meditating sculpture with a continuous body and closed robe. */
-export function createMeditationSculpture(): THREE.Group {
+export function createMeditationSculpture() {
   const figure = new THREE.Group();
   function surfaceTexture(fabric: boolean) {
     const size = 128,
@@ -38,7 +38,6 @@ export function createMeditationSculpture(): THREE.Group {
   const weave = surfaceTexture(true),
     patina = surfaceTexture(false);
   const robe = new THREE.MeshStandardMaterial({
-    color: '#454541',
     roughness: 0.98,
     metalness: 0.015,
     bumpMap: weave,
@@ -46,7 +45,6 @@ export function createMeditationSculpture(): THREE.Group {
     roughnessMap: weave,
   });
   const shell = new THREE.MeshStandardMaterial({
-    color: '#626460',
     roughness: 0.88,
     metalness: 0.22,
     bumpMap: patina,
@@ -54,14 +52,18 @@ export function createMeditationSculpture(): THREE.Group {
     roughnessMap: patina,
   });
   const joint = new THREE.MeshStandardMaterial({
-    color: '#30332f',
     roughness: 0.74,
     metalness: 0.28,
   });
   const baseMaterial = new THREE.MeshStandardMaterial({
-    color: '#252723',
     roughness: 0.98,
   });
+  function setAccent(color: THREE.Color) {
+    shell.color.copy(color);
+    robe.color.copy(color);
+    joint.color.copy(color).multiplyScalar(0.42);
+    baseMaterial.color.copy(color).multiplyScalar(0.32);
+  }
   const sphere = new THREE.SphereGeometry(1, 32, 22);
   function add(
     geometry: THREE.BufferGeometry,
@@ -211,10 +213,10 @@ export function createMeditationSculpture(): THREE.Group {
         if (object instanceof THREE.Mesh) object.geometry.dispose();
       });
       batches.forEach((values) => values.forEach((part) => part.dispose()));
-      return figure;
+      return { group: figure, setAccent };
     }
     batched.add(new THREE.Mesh(geometry, material));
   }
   originals.forEach((geometry) => geometry.dispose());
-  return batched;
+  return { group: batched, setAccent };
 }

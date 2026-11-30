@@ -4,6 +4,7 @@ import ChakraNavigation from '../components/navigation/ChakraNavigation.astro';
 import ContextDialog from '../components/navigation/ContextDialog.astro';
 import WireframeBackground from '../components/visuals/WireframeBackground.astro';
 import { SITE } from '../data/site';
+import '../styles/theme.css';
 import '../styles/portfolio.css';
 interface Props {
   section?: string;
@@ -60,7 +61,7 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="charcoal">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
